@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>陳宏丞 Hong-Cheng Chen｜個人履歷</title>
+    <meta name="description" content="陳宏丞，國立屏東大學資訊工程碩士生，應徵 AI／電腦視覺工程師。發表 6 篇研討會論文，其中 2 篇獲 IEEE GCCE 2026 論文獎。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d2d2d'/%3E%3Crect x='6' y='5' width='17' height='22' rx='2' fill='%23f8f6f1'/%3E%3Cpath d='M23 7h4v4h-4z' fill='%2398d4bb'/%3E%3Cpath d='M23 13h4v4h-4z' fill='%23f4b8c5'/%3E%3Cpath d='M23 19h4v4h-4z' fill='%23ffe6a7'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <a class="skip" href="#intro">跳到內容</a>
+    <div class="edit-hotzone" aria-hidden="true"></div>
+    <div class="edit-bar" id="editBar">
+        <button class="edit-toggle" id="editToggle" title="切換文字編輯模式 (E)">編輯文字 (E)</button>
+        <button class="edit-action" id="saveHtmlBtn" title="下載已編輯的 HTML 檔案 (Ctrl+S)">儲存 HTML</button>
+        <button class="edit-action" id="resetEditBtn" title="還原為初始內容">重設</button>
+    </div>
+    <div class="edit-toast" id="editToast" role="status" aria-live="polite"></div>
+
+    <div class="book">
+        <nav class="tabs" aria-label="章節">
+            <a class="t1" href="#intro" aria-current="true" aria-label="個人簡介"><span><i>個人</i>簡介</span></a>
+            <a class="t6" href="#thesis" aria-label="碩士論文"><span>碩<i>士</i>論<i>文</i></span></a>
+            <a class="t2" href="#project" aria-label="專題實作"><span>專題<i>實作</i></span></a>
+            <a class="t3" href="#research" aria-label="學術發表"><span><i>學術</i>發表</span></a>
+            <a class="t4" href="#skills" aria-label="學歷技能"><span>學歷<i>技能</i></span></a>
+            <a class="t5" href="#contact" aria-label="獲獎聯絡"><span><i>獲獎</i>聯絡</span></a>
+        </nav>
+
+        <main>
+            <!-- ========== 個人簡介 ========== -->
+            <section class="sheet s1" id="intro" aria-label="個人簡介">
+                <div class="hero">
+                    <div class="hero-text">
+                        <h1><span class="zh" data-editable>陳宏丞</span> <span class="en" lang="en" data-editable>Hong-Cheng Chen</span></h1>
+                        <p class="role"><span class="role-tag">應徵</span><strong data-editable>AI／電腦視覺工程師</strong></p>
+                        <p class="also" data-editable>也應徵資訊工程師、自動化系統開發工程師</p>
+                        <p class="lead" data-editable>我做車輛偵測、號誌控制和通訊用的深度學習模型，從資料標註、模型訓練到 Arduino 原型都自己動手。</p>
+                        <p class="school" data-editable>國立屏東大學資訊工程碩士班二年級，預計 2027 年 6 月畢業。<span class="nb">IEEE Graduate Student Member。</span></p>
+                        <div class="actions">
+                            <a class="btn primary" href="陳宏丞_履歷表.pdf" target="_blank" rel="noopener">看 PDF 履歷</a>
+                            <a class="btn" href="mailto:abb456456@gmail.com" data-editable>abb456456@gmail.com</a>
+                            <a class="btn" href="tel:0979003593" data-editable>0979-003-593</a>
+                        </div>
+                    </div>
+                    <figure class="polaroid">
+                        <img src="assets/portrait.jpg" width="229" height="305" alt="陳宏丞個人照">
+                        <figcaption data-editable>高雄市大樹區</figcaption>
+                    </figure>
+                </div>
+                <dl class="facts">
+                    <div>
+                        <dt data-editable><b>2</b> 篇論文獎</dt>
+                        <dd data-editable><span class="nb">IEEE GCCE 2026，</span><span class="nb">第一作者、共同作者各 1 篇</span></dd>
+                    </div>
+                    <div>
+                        <dt data-editable><b>6</b> 篇研討會論文</dt>
+                        <dd data-editable>第一作者 4 篇，另有 1 篇審稿中</dd>
+                    </div>
+                    <div>
+                        <dt data-editable><b>4.7</b> 倍推論速度</dt>
+                        <dd data-editable><span class="nb">對比標準 Transformer，</span><span class="nb">得獎論文的模擬結果</span></dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- ========== 碩士論文 ========== -->
+            <section class="sheet s6" id="thesis" aria-labelledby="h-thesis">
+                <h2 id="h-thesis"><span data-editable>碩士論文：讓天線自己挑位置</span></h2>
+                <p class="meta status"><span class="pending">撰寫中</span><span data-editable>國立屏東大學資訊工程學系，指導教授陳弘運，預計 2027 年 6 月完成</span></p>
+                <p class="intro" data-editable>《6G 流體天線系統之通道自適應強健選埠與預編碼研究》。流體天線的面板上有 64 個可以發射的位置（論文稱為「埠」），但基地台只有 8 條射頻鏈，每個瞬間只能用 8 個。我的方法決定該用哪 8 個：不用訓練神經網路，也不用事先知道環境。</p>
+
+                <div class="scene" data-scene="fas" data-live></div>
+
+                <dl class="facts">
+                    <div>
+                        <dt data-editable><b>42.6</b>%</dt>
+                        <dd data-editable>總和速率比較好的固定陣列高，<span class="nb">3GPP 街道通道的模擬結果</span></dd>
+                    </div>
+                    <div>
+                        <dt data-editable><b>15.5～42.3</b>%</dt>
+                        <dd data-editable>改用三份公開的實測資料，<span class="nb">選埠仍然比較好</span></dd>
+                    </div>
+                    <div>
+                        <dt data-editable><b>0.31</b> 毫秒</dt>
+                        <dd data-editable>通道已知時，選埠加波束成形的<span class="nb">中位時間，在筆電上量測</span></dd>
+                    </div>
+                </dl>
+
+                <h3 data-editable>問題一：瓶頸在哪裡？</h3>
+                <ul class="works">
+                    <li class="show">
+                        <div>
+                            <b data-editable>選錯一個位置，就換掉它</b>
+                            <p data-editable>從 64 個位置挑 8 個，共有約 44 億種組合，不可能全部試。我先快速挑出一組，再像下棋一樣，每一輪比較 448 種「換一個位置」的方法，只留下真的變好的。</p>
+                            <span data-editable>換 3 輪就達到參考解的 99.9%（表 5.2、5.3）</span>
+                        </div>
+                        <div class="scene" data-scene="swap" data-live></div>
+                    </li>
+                    <li class="show">
+                        <div>
+                            <b data-editable>找出神經網路選不好的原因</b>
+                            <p data-editable>金字塔視覺轉換器（PVT）會先把資料壓縮再看。在這麼小的 8×8 網格上，它把資料壓到只剩一份，每個位置得到一樣的答案。改成完整注意力後，成績在三組訓練下平均提高 1.25 bps/Hz。</p>
+                            <span data-editable>運算量只多 4.7%（表 5.4、5.5）</span>
+                        </div>
+                        <div class="scene" data-scene="attention" data-live></div>
+                    </li>
+                </ul>
+
+                <h3 data-editable>問題二：通道看不清楚時，怎麼選？</h3>
+                <ul class="works">
+                    <li class="show">
+                        <div>
+                            <b data-editable>只量一半，推出另一半</b>
+                            <p data-editable>8 條射頻鏈一次只能量 8 個位置，全部量完太花時間，而且基地台不知道自己在哪種環境。我的方法從量到的資料判斷環境，再推算沒量的位置。</p>
+                            <span data-editable>量 32 個位置時，五種通道都和最佳方法相差 0.31 bps/Hz 以內，其他七種方法各在至少一種通道落後 3.1 以上（表 5.10）</span>
+                        </div>
+                        <div class="scene" data-scene="rebuild" data-live></div>
+                    </li>
+                    <li class="show">
+                        <div>
+                            <b data-editable>越沒把握的位置，分數打越多折</b>
+                            <p data-editable>推算出來的數字有準有不準。我證明了在兩項簡化下，只要把每個位置的分數依誤差打折，就等於把不確定性算進去，而且原本的快速算法照樣能用。</p>
+                            <span data-editable>Clarke 通道、量 24 個位置時，總和速率由 22.87 提高到 24.47 bps/Hz（表 5.8）</span>
+                        </div>
+                        <div class="scene" data-scene="weight" data-live></div>
+                    </li>
+                </ul>
+
+                <h3 data-editable>放到真實條件下</h3>
+                <ul class="works">
+                    <li class="show">
+                        <div>
+                            <b data-editable>人走得越快，能用的時間越短</b>
+                            <p data-editable>用戶一移動，剛量好的通道就過期。量測和運算花掉的時間越多，能傳資料的時間越少，所以少量幾個位置反而划算。開車的速度下，目前的筆電來不及算完，需要專用硬體。</p>
+                            <span data-editable>3GPP 通道、步行速度：量 24 個位置的淨速率是 15.25，量 64 個是 13.13 bps/Hz（表 5.18）</span>
+                        </div>
+                        <div class="scene" data-scene="speed" data-live></div>
+                    </li>
+                    <li class="show">
+                        <div>
+                            <b data-editable>所有頻率共用同一組位置</b>
+                            <p data-editable>寬頻系統有很多子載波，各自喜歡的位置不同，但開關只能切一次。選的時候要看整個頻帶，不能只看中間。</p>
+                            <span data-editable>3GPP 通道、400 MHz 頻寬下，仍比較好的固定陣列高 33.1%（表 5.23）</span>
+                        </div>
+                        <div class="scene" data-scene="band" data-live></div>
+                    </li>
+                    <li class="show">
+                        <div>
+                            <b data-editable>用別人量到的真實訊號再驗一次</b>
+                            <p data-editable>我用三份公開的實測資料檢驗，參數完全沒有重新調整：會議室、室外街道，還有直視路徑被金屬板擋住的房間。</p>
+                            <span data-editable>各 500 個通道（表 5.22）</span>
+                        </div>
+                        <div class="scene" data-scene="field" data-live></div>
+                    </li>
+                </ul>
+
+                <h3 data-editable>問題三：什麼時候需要神經網路？</h3>
+                <ul class="works">
+                    <li class="show">
+                        <div>
+                            <b data-editable>這個規模下，不需要</b>
+                            <p data-editable>我訓練了多種網路來比較，結果都沒有贏過簡單的貪婪選埠；換到沒看過的環境，網路還會大幅退步。所以論文的主方法不用神經網路。用戶數和射頻鏈一樣多時還有改善空間，但目前的網路也還用不上。</p>
+                            <span data-editable>完整流程的時間：0.31 毫秒對 10.2 毫秒（表 5.14、5.16）</span>
+                        </div>
+                        <div class="scene" data-scene="ai" data-live></div>
+                    </li>
+                </ul>
+
+                <h3 data-editable>還沒解決的部分</h3>
+                <ul class="traits">
+                    <li><b data-editable>量太少會猜錯</b><p data-editable>量測少於 24 個位置時，容易看到不存在的路徑。論文提出了修正，但只從量過的位置裡挑仍比較穩。</p></li>
+                    <li><b data-editable>誤差很小時幫助不大</b><p data-editable>在實測資料上，通道誤差大時重建有幫助；誤差很小時幾乎沒有差別。</p></li>
+                    <li><b data-editable>還沒有做成硬體</b><p data-editable>時間是在筆電上量的，開關損耗和切換時間也還沒算進去。</p></li>
+                </ul>
+            </section>
+
+            <!-- ========== 專題實作 ========== -->
+            <section class="sheet s2" id="project" aria-labelledby="h-project">
+                <h2 id="h-project"><span data-editable>智慧紅綠燈：看車流決定秒數</span></h2>
+                <p class="intro" data-editable>大學畢業專題，我是組長，負責系統規劃和主程式。攝影機畫面交給 YOLOv8 辨識 7 類車輛，再用 Shapely 多邊形分區數車，由車輛數決定綠燈多長，最後透過 Arduino 換燈。</p>
+
+                <div class="road">
+                    <div class="road-stage" id="roadStage" data-live></div>
+                    <div class="road-panel">
+                        <fieldset class="modes">
+                            <legend>切換號誌策略</legend>
+                            <label><input type="radio" name="roadMode" value="peak" checked><span><b>尖峰</b><small>車越多，綠燈越長</small></span></label>
+                            <label><input type="radio" name="roadMode" value="night"><span><b>離峰</b><small>有車的方向才放行</small></span></label>
+                            <label><input type="radio" name="roadMode" value="rescue"><span><b>救護車</b><small>其他方向全部紅燈</small></span></label>
+                        </fieldset>
+                        <table class="counts">
+                            <thead>
+                                <tr><th scope="col">分區</th><th scope="col">車輛數</th><th scope="col">車流</th><th scope="col">號誌</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">主線</th><td><b id="roadMain" data-live></b></td><td id="roadMainState" data-live></td><td><span class="lamp" id="roadMainLight" data-live></span></td></tr>
+                                <tr><th scope="row">支線</th><td><b id="roadSide" data-live></b></td><td id="roadSideState" data-live></td><td><span class="lamp" id="roadSideLight" data-live></span></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="road-note" id="roadNote" data-live></p>
+                        <button class="btn small" id="roadPlay" type="button">暫停</button>
+                    </div>
+                    <p class="note" data-editable>尖峰規則和專題程式相同：少於 6 輛綠燈 10 秒，6 到 15 輛 25 秒，16 輛以上 50 秒，黃燈 3 秒。車流是示意，不是實測資料，播放速度 4 倍。</p>
+                </div>
+
+                <figure class="photo">
+                    <img src="assets/crossing.jpg" width="1280" height="460" loading="lazy" alt="從高處拍攝的路口，一輛救護車正通過路口，旁邊有貨車和等待的機車">
+                    <figcaption data-editable>專題使用的路口影片，救護車正通過路口（車牌與人臉已模糊）。</figcaption>
+                </figure>
+
+                <dl class="rows">
+                    <div><dt data-editable>資料集</dt><dd data-editable>COCO 2017 加上自建的 7 類車輛資料：汽車、機車、公車、卡車、警車、救護車、消防車，用 Roboflow 標註和增強。</dd></div>
+                    <div><dt data-editable>參賽</dt><dd data-editable>第 29 屆大專資服競賽、中華電信 5G 創新應用大賽。</dd></div>
+                </dl>
+
+                <h3 data-editable>其他作品</h3>
+                <ul class="works">
+                    <li class="show">
+                        <div>
+                            <b data-editable>PCB 瑕疵偵測</b>
+                            <p data-editable>用公開資料集訓練 YOLO11，辨識缺孔、鼠咬、斷路、短路、毛刺、殘銅六種電路板瑕疵，再用多邊形分區計數。</p>
+                            <span data-editable>Python、YOLO11、OpenCV、Shapely</span>
+                        </div>
+                        <div class="scene" data-scene="pcb" data-live></div>
+                    </li>
+                    <li class="show">
+                        <div>
+                            <b data-editable>水果辨識與庫存系統</b>
+                            <p data-editable>選單式影像辨識，結果即時寫入資料庫追蹤庫存。</p>
+                            <span data-editable>Python、TensorFlow、SQL</span>
+                        </div>
+                        <div class="scene" data-scene="fruit" data-live></div>
+                    </li>
+                    <li class="show">
+                        <div>
+                            <b data-editable>開合跳計次系統</b>
+                            <p data-editable>骨架偵測，限時 60 秒自動計次，可匯出長期運動數據圖表。</p>
+                            <span data-editable>Python、MediaPipe、SQL</span>
+                        </div>
+                        <div class="scene" data-scene="jump" data-live></div>
+                    </li>
+                    <li class="show">
+                        <div>
+                            <b data-editable>點餐網站與羽球社群網站</b>
+                            <p data-editable>點餐網站有購物車、會員優惠、歷史訂單、後台檔案管理和 Email 通知；羽球社群網站由我自己維運。</p>
+                            <span data-editable>PHP、JavaScript、SQL</span>
+                        </div>
+                        <div class="scene" data-scene="order" data-live></div>
+                    </li>
+                    <li class="show">
+                        <div>
+                            <b data-editable>跟車機器人</b>
+                            <p data-editable>超音波測距，自動跟車並變換車道，搭配 Wi-Fi／藍牙和 LCD 顯示器。</p>
+                            <span data-editable>C/C++、Arduino</span>
+                        </div>
+                        <div class="scene" data-scene="robot" data-live></div>
+                    </li>
+                    <li><b data-editable>互動多媒體與 App</b><p data-editable>臉部與手部互動、健康生活 Android App，以及 First Order Motion Model 影像驅動生成。</p><span data-editable>MediaPipe、Java</span></li>
+                </ul>
+            </section>
+
+            <!-- ========== 學術發表 ========== -->
+            <section class="sheet s3" id="research" aria-labelledby="h-research">
+                <h2 id="h-research"><span data-editable>六篇論文發表，兩篇得獎</span></h2>
+
+                <article class="feature">
+                    <div class="feature-head">
+                        <p class="meta"><span class="award">論文獎</span><span data-editable>IEEE GCCE 2026，日本神戶，2026/10，第一作者，口頭報告</span></p>
+                        <h3 lang="en" data-editable>Star Transformer Architecture for IoT CSI Feedback in Smart Cities</h3>
+                        <p class="authors" lang="en" data-editable><b>Hong-Cheng Chen</b>, <span class="nb">Zih-Yan Li</span>, <span class="nb">Hong-Yunn Chen</span></p>
+                        <p data-editable>裝置要把通道狀態回傳給基地台，標準 Transformer 太慢，因為每個節點都要看其他所有節點。我改成星狀架構：每個節點只看左右鄰居和中央節點，計算量從平方成長降到線性，誤差仍和標準 Transformer 相當。</p>
+                    </div>
+
+                    <div class="scene" data-scene="star" data-live></div>
+
+                    <table class="bars">
+                        <caption data-editable>推論延遲（毫秒）與誤差</caption>
+                        <thead><tr><th scope="col">方法</th><th scope="col">延遲，越短越好</th><th scope="col">NMSE，越低越準</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">壓縮感知</th><td><span class="bar" style="--v:15.40"></span>15.40</td><td>0.140</td></tr>
+                            <tr><th scope="row">標準 Transformer</th><td><span class="bar" style="--v:8.65"></span>8.65</td><td>0.031</td></tr>
+                            <tr class="ours"><th scope="row">Star Transformer</th><td><span class="bar" style="--v:1.85"></span>1.85</td><td>0.030</td></tr>
+                            <tr><th scope="row">CsiNet</th><td><span class="bar" style="--v:0.12"></span>0.12</td><td>0.048</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="note" data-editable>論文表 I 的模擬結果，COST 2100 通道模型，壓縮率 1/4。CsiNet 最快，但誤差較大。</p>
+                </article>
+
+                <h3 data-editable>其他論文</h3>
+                <ol class="papers">
+                    <li>
+                        <div>
+                            <p class="meta"><span class="award">論文獎</span><span data-editable>IEEE GCCE 2026，日本神戶，2026/10，共同作者，口頭報告</span></p>
+                            <h4 lang="en" data-editable>GC-CET Transformer-Based Channel Estimation for IRS-Assisted 6G MIMO Systems in Smart Cities</h4>
+                            <p class="authors" lang="en" data-editable><span class="nb">Zih-Yan Li</span>, <b>Hong-Cheng Chen</b>, <span class="nb">Hong-Yunn Chen</span></p>
+                            <p data-editable>以多尺度 Transformer 修正初始的 LS 通道估測，各訊噪比下都優於 LXMERT 基準模型。</p>
+                        </div>
+                        <div class="scene" data-scene="gccet" data-live></div>
+                    </li>
+                    <li>
+                        <div>
+                            <p class="meta"><span data-editable>CVGIP 2026，臺南，2026/08，第一作者，海報</span></p>
+                            <h4 lang="en" data-editable>NMS-Free YOLO-OBB: A Hybrid Architecture for Dense Outdoor Parking Lot Vehicle Detection</h4>
+                            <p class="authors" lang="en" data-editable><b>Hong-Cheng Chen</b>, <span class="nb">Hong-Yunn Chen</span></p>
+                            <p data-editable>在 YOLO 骨幹接上 RT-DETR 式解碼器，直接輸出旋轉框、不需要 NMS，密集停車時不會誤刪相鄰車輛。論文模擬結果超過 30 FPS。</p>
+                        </div>
+                        <div class="scene" data-scene="parking" data-live></div>
+                    </li>
+                    <li>
+                        <div>
+                            <p class="meta"><span data-editable>ICCAI 2026，日本沖繩，2026/04，第一作者，口頭報告</span></p>
+                            <h4 lang="en" data-editable>High-Resolution Remote Sensing Object Detection via Swin Transformer in Smart Cities</h4>
+                            <p class="authors" lang="en" data-editable><b>Hong-Cheng Chen</b>, <span class="nb">Yi-Hsien Chung</span>, <span class="nb">Hong-Yunn Chen</span></p>
+                            <p data-editable>用 Swin Transformer 偵測遙感影像裡的小型與旋轉目標，mAP 在 DOTA 為 78.4%、DIOR 為 74.2%。</p>
+                        </div>
+                        <div class="scene" data-scene="swin" data-live></div>
+                    </li>
+                    <li>
+                        <div>
+                            <p class="meta"><span data-editable>IEEE ICCT-Pacific 2026，日本山口，2026/03，第一作者，國科會補助出席</span></p>
+                            <h4 lang="en" data-editable>Deep Learning Frameworks Solve Traffic Signal Congestion In Smart Cities</h4>
+                            <p class="authors" lang="en" data-editable><b>Hong-Cheng Chen</b>, <span class="nb">Yi-Hsien Chung</span>, <span class="nb">Hong-Yunn Chen</span></p>
+                            <p data-editable>在 YOLO 加入小波轉換和輕量 Transformer，改善雨天、低光源和遮擋時的偵測，並用 Arduino UNO 做出號誌原型。模擬結果的停等時間和車隊長度都比固定秒數短。</p>
+                        </div>
+                        <div class="scene" data-scene="wave" data-live></div>
+                    </li>
+                    <li>
+                        <div>
+                            <p class="meta"><span data-editable>IEEE ICCT-Pacific 2026，日本山口，2026/03，共同作者</span></p>
+                            <h4 lang="en" data-editable>Channel Estimation for IRS-Assisted 6G MIMO-OFDM in Smart Cities</h4>
+                            <p class="authors" lang="en" data-editable><span class="nb">Yi-Hsien Chung</span>, <b>Hong-Cheng Chen</b>, <span class="nb">Hong-Yunn Chen</span></p>
+                            <p data-editable>結合 GRU 與 Transformer 估測太赫茲混合近遠場通道，模擬中的 NMSE 和殘差都低於 LSTM-Transformer。</p>
+                        </div>
+                        <div class="scene" data-scene="irs" data-live></div>
+                    </li>
+                    <li>
+                        <div>
+                            <p class="meta"><span class="pending">審稿中</span><span data-editable>ICCAI 2027，2026/11 投稿，已通過初審，第一作者</span></p>
+                            <h4 lang="en" data-editable>Wavelet-Attention YOLO and Multidimensional Feature Compensation ResNet for Fine-Grained Pineapple Disease IoT Monitoring in Taiwan</h4>
+                            <p class="authors" lang="en" data-editable><b>Hong-Cheng Chen</b>, <span class="nb">Tsung-Han Hsiao</span>, <span class="nb">Hong-Yunn Chen</span></p>
+                            <p data-editable>先用小波注意力 YOLO 找出病害區域，再用多維特徵補償 ResNet 細分病害種類，以屏東的鳳梨田為應用場景。</p>
+                        </div>
+                        <div class="scene" data-scene="pine" data-live></div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- ========== 學歷技能 ========== -->
+            <section class="sheet s4" id="skills" aria-labelledby="h-skills">
+                <h2 id="h-skills"><span data-editable>學歷與技能</span></h2>
+                <div class="split">
+                    <div class="edu">
+                        <article>
+                            <p class="when" data-editable>2025/09 至今</p>
+                            <h3 data-editable>國立屏東大學 資訊工程學系 碩士班</h3>
+                            <p data-editable>指導教授陳弘運。碩士論文《6G 流體天線系統之通道自適應強健選埠與預編碼研究》撰寫中。</p>
+                            <p data-editable>修課：即時作業系統、編碼理論、網路安全、虛擬化技術與應用、生物資訊與電腦輔助疫苗設計。</p>
+                        </article>
+                        <article>
+                            <p class="when" data-editable>2021/09 到 2025/06</p>
+                            <h3 data-editable>長榮大學 資訊工程學系 學士</h3>
+                            <p data-editable>大一系排 12／174（前 7%），平均 89.25。</p>
+                            <p data-editable>修課：人工智慧、資料結構、資料庫系統、網際網路、行動裝置程式設計、物聯網與電子通用設計。參加軟體開發社，定期練習演算法解題。</p>
+                        </article>
+                    </div>
+                    <dl class="stack">
+                        <div><dt data-editable>程式語言</dt><dd data-editable><b>Python、MATLAB</b>（主力）、C／C++、JavaScript、Java、PHP、SQL、R、HTML／CSS</dd></div>
+                        <div><dt data-editable>AI 與電腦視覺</dt><dd data-editable>PyTorch、TensorFlow、OpenCV、YOLOv8、YOLO-OBB、Swin Transformer、Star Transformer、RT-DETR、ResNet、MediaPipe、Roboflow、Shapely</dd></div>
+                        <div><dt data-editable>系統與硬體</dt><dd data-editable>全端網頁、關聯式資料庫、Arduino 感測器、Wi-Fi／藍牙整合、NVIDIA Jetson</dd></div>
+                        <div><dt data-editable>工具</dt><dd data-editable>LaTeX（IEEE 排版）、Anaconda、Visual Studio、Android Studio、RStudio、Claude Code</dd></div>
+                        <div><dt data-editable>語言</dt><dd data-editable>中文母語，能以英文做國際會議口頭報告</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- ========== 獲獎聯絡 ========== -->
+            <section class="sheet s5" id="contact" aria-labelledby="h-contact">
+                <h2 id="h-contact"><span data-editable>獲獎、補助與證照</span></h2>
+                <dl class="rows">
+                    <div><dt data-editable>論文獎</dt><dd data-editable><b>IEEE GCCE 2026 兩篇論文同時獲獎</b>，日本神戶，2026/10</dd></div>
+                    <div><dt data-editable>國科會補助</dt><dd data-editable>115 年度補助國內研究生出席國際學術會議，出席日本山口 IEEE ICCT-Pacific 2026</dd></div>
+                    <div><dt data-editable>校內補助</dt><dd data-editable>屏東大學資訊學院 115 年度高教深耕計畫國內研討會補助（CVGIP 2026）</dd></div>
+                    <div><dt data-editable>獎學金</dt><dd data-editable>110 到 113 學年度農漁民子女就學金</dd></div>
+                    <div><dt data-editable>證照</dt><dd data-editable>TQC+ 程式語言 Python 3（2022/01）、Java 17</dd></div>
+                    <div><dt data-editable>研習</dt><dd data-editable>AI 創新與永續性、研究倫理審查</dd></div>
+                </dl>
+
+                <h3 data-editable>我怎麼做事</h3>
+                <ul class="traits">
+                    <li><b data-editable>能同時推進多件事</b><p data-editable>2026 年一邊修課一邊發表 6 篇論文，並到日本山口、沖繩、神戶做英文報告。</p></li>
+                    <li><b data-editable>問題會追到原因</b><p data-editable>密集停車時漏掉車輛，原因是 NMS 誤刪相鄰的框，所以我把這一步整個換掉，改用二分匹配。</p></li>
+                    <li><b data-editable>帶隊把東西做完</b><p data-editable>畢業專題擔任組長，負責系統規劃和主程式，並帶隊參加兩項競賽。</p></li>
+                </ul>
+
+                <footer class="connect">
+                    <p data-editable>陳宏丞</p>
+                    <div class="actions">
+                        <a class="btn primary" href="mailto:abb456456@gmail.com" data-editable>abb456456@gmail.com</a>
+                        <a class="btn" href="tel:0979003593" data-editable>0979-003-593</a>
+                        <a class="btn" href="陳宏丞_履歷表.pdf" target="_blank" rel="noopener">看 PDF 履歷</a>
+                    </div>
+                </footer>
+            </section>
+        </main>
+    </div>
+
+    <script src="assets/iso-kit.js"></script>
+    <script src="assets/iso-parts.js"></script>
+    <script src="assets/road-sim.js"></script>
+    <script src="assets/road.js"></script>
+    <script src="assets/scene-models.js"></script>
+    <script src="assets/scenes.js"></script>
+    <script src="assets/scenes-papers.js"></script>
+    <script src="assets/scenes-works.js"></script>
+    <script src="assets/thesis-data.js"></script>
+    <script src="assets/thesis-model.js"></script>
+    <script src="assets/scenes-thesis.js"></script>
+    <script src="assets/site.js"></script>
+</body>
+
+</html>
