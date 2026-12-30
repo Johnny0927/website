@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳宏丞 Hong-Cheng Chen｜個人檔案展示簡報（6 頁完整版）</title>
+
+    <!-- Fonts: Bodoni Moda + DM Sans (Notebook Tabs Preset) + Noto Serif TC + Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           THEME CUSTOM PROPERTIES (NOTEBOOK TABS)
+           一頁一主題展示型排版 × 完整詳細內容（共 6 頁）
+           修改以下變數即可調整整體配色、字體與動態節奏
+           =========================================== */
+        :root {
+            /* Stage & Paper Palette */
+            --stage-bg: #1c1c1c;
+            --slide-bg: #2d2d2d;
+            --bg-outer: #2d2d2d;
+            --bg-page: #f8f6f1;
+            --bg-card: rgba(255, 255, 255, 0.80);
+            --bg-card-strong: #ffffff;
+            --ink-dark: #1a1a1a;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4c4842;
+            --text-muted: #78726a;
+            --rule-strong: #1a1a1a;
+            --rule-soft: rgba(26, 26, 26, 0.13);
+
+            /* Signature 5 Pastel Section Tabs */
+            --tab-1: #98d4bb;
+            /* Mint — 簡介名片 */
+            --tab-2: #c7b8ea;
+            /* Lavender — 學歷技術 */
+            --tab-3: #f4b8c5;
+            /* Pink — 專題實作 */
+            --tab-4: #a8d8ea;
+            /* Sky — 學術發表 */
+            --tab-5: #ffe6a7;
+            /* Cream — 榮譽聯絡 */
+
+            /* Soft Tints */
+            --tint-mint: rgba(152, 212, 187, 0.25);
+            --tint-lav: rgba(199, 184, 234, 0.26);
+            --tint-pink: rgba(244, 184, 197, 0.26);
+            --tint-sky: rgba(168, 216, 234, 0.26);
+            --tint-cream: rgba(255, 230, 167, 0.48);
+            --award-ink: #8a4b08;
+            --award-bg: #fff2cc;
+            --award-border: #e5b84b;
+
+            /* Typography — authored for 1920×1080 fixed stage */
+            --font-display: 'Bodoni Moda', 'Noto Serif TC', serif;
+            --font-zh-serif: 'Noto Serif TC', serif;
+            --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+
+            /* Motion */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.72s;
+        }
+
+        /* ===========================================
+           BASE RESET
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===========================================
+           FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           Slides are authored at 1920×1080 and scaled as a whole.
+           =========================================== */
+
+        /* 1. Lock the browser viewport */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 2. Full-window deck viewport */
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 3. Fixed 16:9 design canvas.
+           JavaScript sets transform: translate(...) scale(...). */
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        /* 4. Slides stack inside the fixed stage.
+           Content must be laid out at 1920×1080, not reflowed per device. */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+            transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s var(--ease-out-expo);
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* 5. Keep media inside authored slide bounds */
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* 6. Presentation chrome stays outside the slide design system */
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        /* 7. Print one fixed-size slide per page */
+        @media print {
+
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .deck-controls,
+            .edit-hotzone,
+            .edit-bar {
+                display: none !important;
+            }
+        }
+
+        /* 8. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           NOTEBOOK TABS FOLIO SHELL
+           寬敞留白手帳紙頁 + 左側活頁孔 + 右側 5 枚互動索引標籤
+           =========================================== */
+        .slide {
+            background:
+                radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 86% 86%, rgba(0, 0, 0, 0.25) 0%, transparent 50%),
+                var(--bg-outer);
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .folio-wrap {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            width: 1720px;
+            height: 1000px;
+        }
+
+        .paper-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-page);
+            border-radius: 16px 5px 5px 16px;
+            box-shadow:
+                0 30px 68px rgba(0, 0, 0, 0.45),
+                0 4px 14px rgba(0, 0, 0, 0.22),
+                inset 0 0 0 1px rgba(26, 26, 26, 0.07);
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        /* Faint notebook horizontal rules */
+        .paper-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(to bottom,
+                    transparent 0px,
+                    transparent 49px,
+                    rgba(26, 26, 26, 0.028) 49px,
+                    rgba(26, 26, 26, 0.028) 50px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Left binder spine with 6 punched holes */
+        .binder-spine {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 98px;
+            border-right: 1px dashed rgba(26, 26, 26, 0.16);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 40px 0;
+            z-index: 3;
+            background: rgba(26, 26, 26, 0.015);
+        }
+
+        .binder-hole {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--bg-outer);
+            box-shadow:
+                inset 0 3px 6px rgba(0, 0, 0, 0.48),
+                0 1px 0 rgba(255, 255, 255, 0.72);
+        }
+
+        /* Right-edge clickable pastel divider tabs */
+        .tabs-rail {
+            position: absolute;
+            top: 46px;
+            bottom: 46px;
+            right: -78px;
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            z-index: 1;
+        }
+
+        .tab-btn {
+            flex: 1;
+            border: none;
+            border-radius: 0 14px 14px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.28);
+            transition: transform 0.32s var(--ease-out-expo), box-shadow 0.32s ease, filter 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateX(8px);
+            filter: brightness(1.03);
+        }
+
+        .tab-btn.active-tab {
+            transform: translateX(13px);
+            box-shadow: 10px 8px 24px rgba(0, 0, 0, 0.38);
+        }
+
+        .tab-btn span {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: var(--font-body);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #1a1a1a;
+            pointer-events: none;
+        }
+
+        .t1 {
+            background: var(--tab-1);
+        }
+
+        .t2 {
+            background: var(--tab-2);
+        }
+
+        .t3 {
+            background: var(--tab-3);
+        }
+
+        .t4 {
+            background: var(--tab-4);
+        }
+
+        .t5 {
+            background: var(--tab-5);
+        }
+
+        /* Interior canvas: 1482px wide × 908px tall */
+        .paper-inner {
+            position: relative;
+            z-index: 3;
+            margin-left: 98px;
+            width: 1622px;
+            height: 1000px;
+            padding: 46px 72px 44px 68px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* ===========================================
+           SHARED RUNNING HEADER & SECTION TITLES
+           =========================================== */
+        .running-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1.5px solid var(--rule-strong);
+        }
+
+        .running-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .kicker-swatch {
+            width: 13px;
+            height: 13px;
+            border-radius: 3px;
+            border: 1px solid rgba(26, 26, 26, 0.22);
+        }
+
+        .sw-mint {
+            background: var(--tab-1);
+        }
+
+        .sw-lav {
+            background: var(--tab-2);
+        }
+
+        .sw-pink {
+            background: var(--tab-3);
+        }
+
+        .sw-sky {
+            background: var(--tab-4);
+        }
+
+        .sw-cream {
+            background: var(--tab-5);
+        }
+
+        .running-page {
+            font-family: var(--font-display);
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-primary);
+        }
+
+        .page-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin: 16px 0 18px;
+        }
+
+        .page-eyebrow {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .page-headline {
+            font-family: var(--font-zh-serif);
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.18;
+            color: var(--text-primary);
+        }
+
+        .page-headline em {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-weight: 400;
+            padding-left: 6px;
+        }
+
+        .sub-switch {
+            display: inline-flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .sub-pill {
+            font-family: var(--font-body);
+            font-size: 14.5px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(26, 26, 26, 0.2);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sub-pill:hover {
+            border-color: var(--ink-dark);
+            color: var(--text-primary);
+        }
+
+        .sub-pill.current {
+            background: var(--ink-dark);
+            color: var(--bg-page);
+            border-color: var(--ink-dark);
+        }
+
+        .col-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            border-bottom: 1.5px solid var(--rule-strong);
+        }
+
+        .col-label-l {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-zh-serif);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .col-badge {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 5px;
+        }
+
+        .col-label-r {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ===========================================
+           SLIDE 1: 個人名片主視覺與完整簡介
+           =========================================== */
+        .s1-hero {
+            display: grid;
+            grid-template-columns: 1fr 336px;
+            gap: 56px;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .degree-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--tint-mint);
+            border: 1px solid rgba(26, 26, 26, 0.15);
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+        }
+
+        .name-lockup {
+            display: flex;
+            align-items: baseline;
+            gap: 24px;
+            margin-bottom: 18px;
+        }
+
+        .s1-name-zh {
+            font-family: var(--font-zh-serif);
+            font-size: 86px;
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+        }
+
+        .s1-name-en {
+            font-family: var(--font-display);
+            font-size: 46px;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .s1-roles {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .roles-prefix {
+            font-size: 15px;
+            font-weight: 700;
+            background: var(--ink-dark);
+            color: var(--bg-page);
+            padding: 6px 14px;
+            border-radius: 6px;
+            letter-spacing: 0.06em;
+        }
+
+        .role-chip {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: var(--bg-card-strong);
+            border: 1.5px solid rgba(26, 26, 26, 0.18);
+            padding: 6px 16px;
+            border-radius: 7px;
+        }
+
+        .s1-bio-box {
+            background: var(--bg-card);
+            border: 1px solid var(--rule-soft);
+            border-left: 6px solid var(--tab-1);
+            border-radius: 10px;
+            padding: 20px 26px;
+            margin-bottom: 22px;
+        }
+
+        .s1-bio-text {
+            font-size: 19px;
+            line-height: 1.68;
+            letter-spacing: 0;
+            color: var(--text-secondary);
+        }
+
+        .s1-bio-text strong {
+            color: var(--text-primary);
+        }
+
+        .s1-contact-line {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 17.5px;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+
+        .s1-contact-line .ck {
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-right: 7px;
+        }
+
+        .s1-contact-line a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 1.5px solid var(--tab-1);
+        }
+
+        /* Polaroid Portrait Card */
+        .polaroid-card {
+            background: #ffffff;
+            padding: 14px 14px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(26, 26, 26, 0.14);
+            box-shadow:
+                0 22px 44px rgba(26, 26, 26, 0.14),
+                0 4px 12px rgba(26, 26, 26, 0.06);
+            position: relative;
+        }
+
+        .polaroid-card::before {
+            content: '';
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2.5deg);
+            width: 104px;
+            height: 26px;
+            background: rgba(152, 212, 187, 0.8);
+            border: 1px solid rgba(26, 26, 26, 0.08);
+            border-radius: 2px;
+        }
+
+        .polaroid-photo {
+            width: 306px;
+            height: 368px;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #ece8df;
+        }
+
+        .polaroid-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 52%;
+            display: block;
+        }
+
+        .polaroid-cap {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0 2px;
+        }
+
+        .polaroid-cap-l {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 20px;
+            color: var(--text-primary);
+        }
+
+        .polaroid-cap-r {
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        /* Bottom 4 KPI Showcase Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding-top: 22px;
+            border-top: 1.5px solid var(--rule-strong);
+        }
+
+        .kpi-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--rule-soft);
+            border-radius: 11px;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(26, 26, 26, 0.04);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 7px;
+        }
+
+        .kpi-card.k1::before {
+            background: var(--tab-1);
+        }
+
+        .kpi-card.k2::before {
+            background: var(--tab-5);
+        }
+
+        .kpi-card.k3::before {
+            background: var(--tab-2);
+        }
+
+        .kpi-card.k4::before {
+            background: var(--tab-4);
+        }
+
+        .kpi-val {
+            font-family: var(--font-display);
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 0.95;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .kpi-label {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .kpi-sub {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            line-height: 1.3;
+            margin-top: 3px;
+        }
+
+        /* ===========================================
+           SLIDE 2: 學歷背景、核心修課與技術矩陣
+           =========================================== */
+        .s2-split {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 38px;
+            min-height: 0;
+        }
+
+        .s2-col {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .edu-cards {
+            flex: 1;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 22px;
+            min-height: 0;
+        }
+
+        .edu-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--rule-soft);
+            border-left: 6px solid var(--tab-1);
+            border-radius: 12px;
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 22px rgba(26, 26, 26, 0.04);
+        }
+
+        .edu-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--rule-soft);
+            margin-bottom: 12px;
+        }
+
+        .edu-school {
+            font-family: var(--font-zh-serif);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .edu-period {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: var(--tint-mint);
+            padding: 4px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .edu-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .edu-points li {
+            font-size: 17.5px;
+            line-height: 1.56;
+            color: var(--text-secondary);
+        }
+
+        .edu-points strong {
+            color: var(--text-primary);
+        }
+
+        .stack-cards {
+            flex: 1;
+            display: grid;
+            grid-template-rows: repeat(4, 1fr);
+            gap: 16px;
+            min-height: 0;
+        }
+
+        .stack-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--rule-soft);
+            border-left: 6px solid var(--tab-2);
+            border-radius: 12px;
+            padding: 18px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 7px;
+            box-shadow: 0 6px 18px rgba(26, 26, 26, 0.04);
+        }
+
+        .stack-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stack-cat {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stack-en {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            background: var(--tint-lav);
+            padding: 3px 10px;
+            border-radius: 5px;
+        }
+
+        .stack-desc {
+            font-size: 17.5px;
+            line-height: 1.52;
+            color: var(--text-secondary);
+        }
+
+        .stack-desc strong {
+            color: var(--text-primary);
+        }
+
+        /* ===========================================
+           SLIDE 3: 專題與實作經歷
+           =========================================== */
+        .s3-split {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 644px 1fr;
+            gap: 36px;
+            min-height: 0;
+        }
+
+        .flagship-panel {
+            background: var(--bg-card-strong);
+            border: 1.5px solid rgba(26, 26, 26, 0.2);
+            border-left: 8px solid var(--tab-3);
+            border-radius: 14px;
+            padding: 28px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px rgba(26, 26, 26, 0.06);
+        }
+
+        .fs-pill {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 15px;
+            font-weight: 700;
+            background: var(--tint-pink);
+            color: var(--text-primary);
+            padding: 6px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+
+        .fs-title {
+            font-family: var(--font-zh-serif);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .fs-role {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .fs-block {
+            background: var(--bg-page);
+            border: 1px solid var(--rule-soft);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+        }
+
+        .fs-block-label {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .fs-block p {
+            font-size: 17.5px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .fs-block strong {
+            color: var(--text-primary);
+        }
+
+        .fs-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 4px;
+        }
+
+        .fs-tag {
+            font-size: 14.5px;
+            font-weight: 700;
+            background: var(--ink-dark);
+            color: var(--bg-page);
+            padding: 5px 13px;
+            border-radius: 6px;
+        }
+
+        .side-projects-col {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .side-projects-list {
+            flex: 1;
+            display: grid;
+            grid-template-rows: repeat(5, 1fr);
+            gap: 13px;
+            min-height: 0;
+        }
+
+        .proj-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--rule-soft);
+            border-left: 5px solid var(--tab-3);
+            border-radius: 10px;
+            padding: 14px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 5px 14px rgba(26, 26, 26, 0.03);
+        }
+
+        .proj-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .proj-name {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .proj-tech {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: var(--tint-pink);
+            padding: 3px 12px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        .proj-desc {
+            font-size: 16.5px;
+            line-height: 1.48;
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           SLIDE 4: 學術發表 I（論文 01–03：獲獎與邊緣視覺）
+           =========================================== */
+        .pubs-featured {
+            flex: 1;
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 22px;
+            min-height: 0;
+        }
+
+        .pub-feature-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--rule-soft);
+            border-left: 7px solid var(--tab-4);
+            border-radius: 14px;
+            padding: 22px 28px;
+            display: grid;
+            grid-template-columns: 1fr 272px;
+            gap: 32px;
+            align-items: center;
+            box-shadow: 0 8px 22px rgba(26, 26, 26, 0.04);
+        }
+
+        .pub-feature-card.is-award {
+            background: #fffdf6;
+            border-color: rgba(229, 184, 75, 0.6);
+            border-left: 7px solid #d99b26;
+        }
+
+        .pf-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .pf-num {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .pf-venue {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .tag-pill {
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 3px 11px;
+            border-radius: 5px;
+            background: var(--tint-sky);
+            color: var(--text-primary);
+        }
+
+        .tag-pill.award {
+            background: var(--award-bg);
+            color: var(--award-ink);
+            border: 1px solid var(--award-border);
+        }
+
+        .tag-pill.date {
+            background: rgba(26, 26, 26, 0.07);
+            color: var(--text-secondary);
+        }
+
+        .pf-title {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.28;
+            margin-bottom: 5px;
+        }
+
+        .pf-authors {
+            font-size: 15.5px;
+            color: var(--text-muted);
+            margin-bottom: 9px;
+        }
+
+        .pf-authors strong {
+            color: var(--text-primary);
+        }
+
+        .pf-summary {
+            font-size: 17px;
+            line-height: 1.56;
+            color: var(--text-secondary);
+        }
+
+        .pf-summary strong {
+            color: var(--text-primary);
+        }
+
+        .pf-metric-box {
+            height: 100%;
+            background: var(--bg-page);
+            border: 1px solid var(--rule-soft);
+            border-radius: 10px;
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .pub-feature-card.is-award .pf-metric-box {
+            background: rgba(255, 230, 167, 0.34);
+            border-color: rgba(229, 184, 75, 0.45);
+        }
+
+        .pf-metric-kicker {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .pf-metric-val {
+            font-family: var(--font-display);
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 0.96;
+            color: var(--text-primary);
+        }
+
+        .pf-metric-sub {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            line-height: 1.38;
+        }
+
+        /* ===========================================
+           SLIDE 5: 學術發表 II（論文 04–07：2×2 寬敞卡片網格）
+           =========================================== */
+        .pubs-quad {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 24px;
+            min-height: 0;
+        }
+
+        .pub-quad-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--rule-soft);
+            border-top: 6px solid var(--tab-4);
+            border-radius: 14px;
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 22px rgba(26, 26, 26, 0.04);
+        }
+
+        .pq-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .pq-venue {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .pq-title {
+            font-size: 19.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.32;
+            margin-bottom: 6px;
+        }
+
+        .pq-authors {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .pq-authors strong {
+            color: var(--text-primary);
+        }
+
+        .pq-summary {
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .pq-summary strong {
+            color: var(--text-primary);
+        }
+
+        .pq-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .kw-tag {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: var(--bg-page);
+            border: 1px solid var(--rule-soft);
+            padding: 4px 12px;
+            border-radius: 5px;
+        }
+
+        /* ===========================================
+           SLIDE 6: 獎項補助、證照、個人特質與聯絡名片
+           =========================================== */
+        .s6-split {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 676px 1fr;
+            gap: 36px;
+            min-height: 0;
+        }
+
+        .s6-col {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .honors-grid {
+            flex: 1;
+            display: grid;
+            grid-template-rows: repeat(5, 1fr);
+            gap: 12px;
+            min-height: 0;
+        }
+
+        .honor-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--rule-soft);
+            border-radius: 10px;
+            padding: 12px 18px;
+            display: grid;
+            grid-template-columns: 132px 1fr;
+            gap: 14px;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(26, 26, 26, 0.03);
+        }
+
+        .honor-cat {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: var(--tint-cream);
+            border: 1px solid rgba(26, 26, 26, 0.12);
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .honor-text {
+            font-size: 16.5px;
+            line-height: 1.48;
+            color: var(--text-secondary);
+        }
+
+        .honor-text strong {
+            color: var(--text-primary);
+        }
+
+        .traits-grid {
+            flex: 1;
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 15px;
+            min-height: 0;
+        }
+
+        .trait-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--rule-soft);
+            border-radius: 12px;
+            padding: 18px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 7px;
+            box-shadow: 0 6px 16px rgba(26, 26, 26, 0.04);
+        }
+
+        .trait-card.tr1 {
+            border-left: 6px solid var(--tab-1);
+        }
+
+        .trait-card.tr2 {
+            border-left: 6px solid var(--tab-2);
+        }
+
+        .trait-card.tr3 {
+            border-left: 6px solid var(--tab-3);
+        }
+
+        .trait-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .trait-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .trait-en {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .trait-desc {
+            font-size: 16.5px;
+            line-height: 1.56;
+            color: var(--text-secondary);
+        }
+
+        .connect-banner {
+            margin-top: 22px;
+            background: var(--ink-dark);
+            color: var(--bg-page);
+            border-radius: 14px;
+            padding: 22px 34px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 28px;
+            box-shadow: 0 14px 32px rgba(26, 26, 26, 0.22);
+        }
+
+        .connect-left h3 {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 38px;
+            font-weight: 400;
+            color: var(--tab-5);
+            line-height: 1.05;
+            margin-bottom: 5px;
+        }
+
+        .connect-left p {
+            font-size: 17.5px;
+            color: rgba(248, 246, 241, 0.84);
+        }
+
+        .connect-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--tab-1);
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 13px 24px;
+            border-radius: 9px;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+        }
+
+        .cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(248, 246, 241, 0.1);
+            color: #f8f6f1;
+            border: 1px solid rgba(248, 246, 241, 0.28);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 13px 22px;
+            border-radius: 9px;
+            transition: background 0.2s ease;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(248, 246, 241, 0.18);
+        }
+
+        /* ===========================================
+           ENTRANCE ANIMATIONS
+           Trigger via .visible class on the active slide
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.94);
+            transition: opacity 0.82s var(--ease-out-expo),
+                transform 0.82s var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal,
+        .slide.visible .reveal-scale {
+            opacity: 1;
+            transform: none;
+        }
+
+        .d1 {
+            transition-delay: 0.05s;
+        }
+
+        .d2 {
+            transition-delay: 0.13s;
+        }
+
+        .d3 {
+            transition-delay: 0.21s;
+        }
+
+        .d4 {
+            transition-delay: 0.29s;
+        }
+
+        .d5 {
+            transition-delay: 0.37s;
+        }
+
+        /* ===========================================
+           EXTERNAL NAVIGATION CHROME (OUTSIDE STAGE)
+           =========================================== */
+        .deck-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(24, 24, 24, 0.86);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+            font-family: var(--font-body);
+            color: #f8f6f1;
+            user-select: none;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #f8f6f1;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, opacity 0.2s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.32;
+            cursor: default;
+        }
+
+        .nav-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 4px;
+        }
+
+        .nav-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(248, 246, 241, 0.32);
+            cursor: pointer;
+            transition: width 0.25s var(--ease-out-expo), background 0.25s ease;
+        }
+
+        .nav-dot.active {
+            width: 24px;
+            background: var(--tab-1);
+        }
+
+        .nav-counter {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: rgba(248, 246, 241, 0.85);
+            min-width: 48px;
+            text-align: center;
+        }
+
+        /* ===========================================
+           INLINE EDITING UI (JS-CONTROLLED HOVER HOTZONE)
+           Do NOT use CSS ~ sibling selector for show/hide
+           =========================================== */
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80px;
+            height: 80px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+
+        .edit-bar {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            font-family: var(--font-body);
+        }
+
+        .edit-bar.show,
+        .edit-bar.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .edit-toggle,
+        .edit-action {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(24, 24, 24, 0.9);
+            color: #f8f6f1;
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-size: 13px;
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            transition: background 0.2s ease;
+        }
+
+        .edit-toggle:hover,
+        .edit-action:hover {
+            background: #333333;
+        }
+
+        .edit-toggle.active {
+            background: var(--tab-1);
+            color: #1a1a1a;
+            border-color: var(--tab-1);
+            font-weight: 700;
+        }
+
+        .edit-action {
+            display: none;
+        }
+
+        .edit-bar.active .edit-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .edit-toast {
+            position: fixed;
+            top: 62px;
+            left: 16px;
+            z-index: 10002;
+            background: rgba(24, 24, 24, 0.92);
+            color: var(--tab-1);
+            border: 1px solid rgba(152, 212, 187, 0.4);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .edit-toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.is-editing [data-editable] {
+            outline: 1.5px dashed rgba(26, 26, 26, 0.28);
+            outline-offset: 2px;
+            border-radius: 3px;
+            cursor: text;
+        }
+
+        body.is-editing [data-editable]:focus {
+            outline: 2px solid #2b7a5b;
+            background: rgba(152, 212, 187, 0.18);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Inline Editing Hotzone & Controls (hover top-left or press E) -->
+    <div class="edit-hotzone" aria-hidden="true"></div>
+    <div class="edit-bar" id="editBar">
+        <button class="edit-toggle" id="editToggle" title="切換文字編輯模式 (E)">✏️ 編輯文字 (E)</button>
+        <button class="edit-action" id="saveHtmlBtn" title="下載已編輯的 HTML 檔案 (Ctrl+S)">💾 儲存 HTML</button>
+        <button class="edit-action" id="resetEditBtn" title="還原為初始內容">↺ 重設</button>
+    </div>
+    <div class="edit-toast" id="editToast" role="status" aria-live="polite"></div>
+
+    <!-- Fixed 16:9 Stage Viewport (6 Spacious Showcase Pages with Complete Detail) -->
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ===================================================
+                 SLIDE 1: 個人名片主視覺與完整簡介
+                 =================================================== -->
+            <section class="slide active" data-slide="0" aria-label="第 1 頁：個人名片與簡介">
+                <div class="folio-wrap">
+                    <nav class="tabs-rail" aria-label="章節快速導覽">
+                        <button class="tab-btn t1 active-tab" data-goto="0"><span>個人簡介</span></button>
+                        <button class="tab-btn t2" data-goto="1"><span>學歷技術</span></button>
+                        <button class="tab-btn t3" data-goto="2"><span>專題實作</span></button>
+                        <button class="tab-btn t4" data-goto="3"><span>學術發表</span></button>
+                        <button class="tab-btn t5" data-goto="5"><span>榮譽特質</span></button>
+                    </nav>
+
+                    <article class="paper-card">
+                        <div class="binder-spine" aria-hidden="true">
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                        </div>
+
+                        <div class="paper-inner">
+                            <header class="running-top reveal d1">
+                                <span class="running-kicker"><span class="kicker-swatch sw-mint"></span>CURRICULUM VITAE
+                                    &amp; PROFILE SHOWCASE ／ 2026</span>
+                                <span class="running-page">01 / 06</span>
+                            </header>
+
+                            <div class="s1-hero">
+                                <div>
+                                    <div class="degree-badge reveal d1" data-editable>國立屏東大學 資訊工程學系 碩士班二年級（預計 2027 年 6
+                                        月畢業）｜IEEE Graduate Student Member</div>
+                                    <div class="name-lockup reveal d2">
+                                        <h1 class="s1-name-zh" data-editable>陳宏丞</h1>
+                                        <span class="s1-name-en" data-editable>Hong-Cheng Chen</span>
+                                    </div>
+                                    <div class="s1-roles reveal d2">
+                                        <span class="roles-prefix">應徵方向</span>
+                                        <span class="role-chip" data-editable>演算法／電腦視覺工程師</span>
+                                        <span class="role-chip" data-editable>資訊工程師</span>
+                                        <span class="role-chip" data-editable>自動化系統開發工程師</span>
+                                    </div>
+                                    <div class="s1-bio-box reveal d3">
+                                        <p class="s1-bio-text" data-editable>
+                                            主修資訊工程，專攻<strong>深度學習、電腦視覺（YOLO、Swin／Star Transformer、RT-DETR）與 6G／IoT
+                                                智慧通訊演算法</strong>。碩士期間積極投入智慧城市與邊緣運算研究，以第一及共同作者於 IEEE GCCE、IEEE
+                                            ICCT-Pacific、ICCAI、CVGIP 發表 <strong>7 篇論文</strong>（其中兩篇獲頒 IEEE GCCE 2026
+                                            論文獎），具備從資料集建置、模型輕量化、<strong>NVIDIA Jetson 邊緣運算部署</strong>至互動式全端網頁整合的完整實務經驗。
+                                        </p>
+                                    </div>
+                                    <div class="s1-contact-line reveal d4">
+                                        <span><span class="ck">TEL</span><a href="tel:0979003593"
+                                                data-editable>0979-003-593</a></span>
+                                        <span><span class="ck">MAIL</span><a href="mailto:abb456456@gmail.com"
+                                                data-editable>abb456456@gmail.com</a></span>
+                                        <span><span class="ck">LOC</span><span data-editable>高雄市大樹區</span></span>
+                                        <span><span class="ck">LANG</span><span
+                                                data-editable>中文母語｜英文國際會議口頭發表</span></span>
+                                    </div>
+                                </div>
+
+                                <figure class="polaroid-card reveal-scale d3">
+                                    <div class="polaroid-photo">
+                                        <img src="assets/portrait.jpg" alt="陳宏丞個人照">
+                                    </div>
+                                    <figcaption class="polaroid-cap">
+                                        <span class="polaroid-cap-l" data-editable>NPTU CSIE ’27</span>
+                                        <span class="polaroid-cap-r" data-editable>KAOHSIUNG, TW</span>
+                                    </figcaption>
+                                </figure>
+                            </div>
+
+                            <footer class="kpi-grid reveal d5">
+                                <div class="kpi-card k1">
+                                    <div class="kpi-val" data-editable>07</div>
+                                    <div>
+                                        <div class="kpi-label" data-editable>國內外研討會論文</div>
+                                        <div class="kpi-sub" data-editable>IEEE GCCE / ICCT / ICCAI / CVGIP</div>
+                                    </div>
+                                </div>
+                                <div class="kpi-card k2">
+                                    <div class="kpi-val" data-editable>02</div>
+                                    <div>
+                                        <div class="kpi-label" data-editable>IEEE GCCE 2026 獲獎</div>
+                                        <div class="kpi-sub" data-editable>第一作者獎肯定（日本神戶）</div>
+                                    </div>
+                                </div>
+                                <div class="kpi-card k3">
+                                    <div class="kpi-val" data-editable>TOP 7%</div>
+                                    <div>
+                                        <div class="kpi-label" data-editable>資工大一系排</div>
+                                        <div class="kpi-sub" data-editable>平均 89.25（12 / 174）</div>
+                                    </div>
+                                </div>
+                                <div class="kpi-card k4">
+                                    <div class="kpi-val" data-editable>&gt;30 FPS</div>
+                                    <div>
+                                        <div class="kpi-label" data-editable>邊緣即時推論效能</div>
+                                        <div class="kpi-sub" data-editable>NVIDIA Jetson 實測部署</div>
+                                    </div>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 2: 學歷背景、核心修課與技術矩陣
+                 =================================================== -->
+            <section class="slide" data-slide="1" aria-label="第 2 頁：學歷背景與核心技術矩陣">
+                <div class="folio-wrap">
+                    <nav class="tabs-rail" aria-label="章節快速導覽">
+                        <button class="tab-btn t1" data-goto="0"><span>個人簡介</span></button>
+                        <button class="tab-btn t2 active-tab" data-goto="1"><span>學歷技術</span></button>
+                        <button class="tab-btn t3" data-goto="2"><span>專題實作</span></button>
+                        <button class="tab-btn t4" data-goto="3"><span>學術發表</span></button>
+                        <button class="tab-btn t5" data-goto="5"><span>榮譽特質</span></button>
+                    </nav>
+
+                    <article class="paper-card">
+                        <div class="binder-spine" aria-hidden="true">
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                        </div>
+
+                        <div class="paper-inner">
+                            <header class="running-top reveal d1">
+                                <span class="running-kicker"><span class="kicker-swatch sw-lav"></span>EDUCATION,
+                                    COURSEWORK &amp; TECHNICAL STACK</span>
+                                <span class="running-page">02 / 06</span>
+                            </header>
+
+                            <div class="page-title-row reveal d2">
+                                <div>
+                                    <p class="page-eyebrow">CHAPTER 01 — 學術訓練與工程能力底盤</p>
+                                    <h2 class="page-headline">學歷背景與完整技術矩陣 <em>Foundations</em></h2>
+                                </div>
+                            </div>
+
+                            <div class="s2-split">
+                                <!-- Left: Education & Coursework -->
+                                <div class="s2-col reveal d3">
+                                    <div class="col-label">
+                                        <span class="col-label-l"><span
+                                                class="col-badge sw-mint">01</span>學歷背景與核心修課</span>
+                                        <span class="col-label-r">EDUCATION</span>
+                                    </div>
+                                    <div class="edu-cards">
+                                        <div class="edu-card">
+                                            <div class="edu-head">
+                                                <span class="edu-school" data-editable>國立屏東大學｜資訊工程學系 碩士班</span>
+                                                <span class="edu-period" data-editable>2025/09 – 至今</span>
+                                            </div>
+                                            <ul class="edu-points">
+                                                <li data-editable><strong>指導教授與預計碩論：</strong>陳弘運 教授｜《應用於 XL-MIMO
+                                                    混合場通道估測之低複雜度隨機梯度追蹤演算法》</li>
+                                                <li data-editable><strong>核心研究領域：</strong>深度學習目標偵測、輕量化
+                                                    Transformer、智慧交通與空拍遙感分析、6G Massive MIMO／IRS 通道估測與 CSI 回饋</li>
+                                                <li data-editable><strong>碩士重點修課：</strong>即時作業系統（Real-Time
+                                                    OS）、編碼理論、網路安全、虛擬化技術與應用（VR 動作分類）、生物資訊與電腦輔助疫苗設計</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="edu-card">
+                                            <div class="edu-head">
+                                                <span class="edu-school" data-editable>長榮大學｜資訊工程學系 學士</span>
+                                                <span class="edu-period" data-editable>2021/09 – 2025/06</span>
+                                            </div>
+                                            <ul class="edu-points">
+                                                <li data-editable><strong>學業表現：</strong>大一平均 <strong>89.25（系排 12／174，前
+                                                        7%）</strong>、大二平均 76.56、大三平均 79.88</li>
+                                                <li data-editable>
+                                                    <strong>大學重點修課：</strong>人工智慧、資料結構、資料庫系統、網際網路、行動裝置程式設計、物聯網與電子通用設計
+                                                </li>
+                                                <li data-editable><strong>社團與榮譽：</strong>參與「軟體開發社」定期演算法解題與實作精進；110 至 113
+                                                    學年度連續獲頒農漁民子女就學金</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right: Technical Stack -->
+                                <div class="s2-col reveal d4">
+                                    <div class="col-label">
+                                        <span class="col-label-l"><span class="col-badge sw-lav">02</span>核心技術矩陣</span>
+                                        <span class="col-label-r">TECHNICAL STACK</span>
+                                    </div>
+                                    <div class="stack-cards">
+                                        <div class="stack-card">
+                                            <div class="stack-top">
+                                                <span class="stack-cat">程式語言</span>
+                                                <span class="stack-en">LANGUAGES</span>
+                                            </div>
+                                            <p class="stack-desc" data-editable>
+                                                <strong>Python（主力）</strong>、<strong>MATLAB（主力）</strong>、C /
+                                                C++、JavaScript、Java、PHP、SQL、R、HTML / CSS
+                                            </p>
+                                        </div>
+
+                                        <div class="stack-card">
+                                            <div class="stack-top">
+                                                <span class="stack-cat">AI 與電腦視覺</span>
+                                                <span class="stack-en">DEEP LEARNING &amp; CV</span>
+                                            </div>
+                                            <p class="stack-desc" data-editable>PyTorch、TensorFlow、OpenCV、YOLOv8 /
+                                                YOLO-OBB、Swin Transformer、Star
+                                                Transformer、RT-DETR、ResNet、MediaPipe、Roboflow、Shapely</p>
+                                        </div>
+
+                                        <div class="stack-card">
+                                            <div class="stack-top">
+                                                <span class="stack-cat">系統開發與硬體整合</span>
+                                                <span class="stack-en">SYSTEMS &amp; EDGE AI</span>
+                                            </div>
+                                            <p class="stack-desc" data-editable>全端互動式網頁開發、關聯式資料庫（SQL）、Arduino 感測器與
+                                                Wi-Fi／藍牙整合、<strong>NVIDIA Jetson 邊緣運算部署</strong></p>
+                                        </div>
+
+                                        <div class="stack-card">
+                                            <div class="stack-top">
+                                                <span class="stack-cat">開發工具與研究流程</span>
+                                                <span class="stack-en">TOOLS &amp; WORKFLOW</span>
+                                            </div>
+                                            <p class="stack-desc" data-editable>Visual Studio、Anaconda、Spyder、Android
+                                                Studio、Eclipse、RStudio、LaTeX（IEEE 期刊排版）、<strong>AI 輔助開發工作流（Claude
+                                                    Code）</strong></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 3: 專題與實作經歷
+                 =================================================== -->
+            <section class="slide" data-slide="2" aria-label="第 3 頁：專題與實作經歷">
+                <div class="folio-wrap">
+                    <nav class="tabs-rail" aria-label="章節快速導覽">
+                        <button class="tab-btn t1" data-goto="0"><span>個人簡介</span></button>
+                        <button class="tab-btn t2" data-goto="1"><span>學歷技術</span></button>
+                        <button class="tab-btn t3 active-tab" data-goto="2"><span>專題實作</span></button>
+                        <button class="tab-btn t4" data-goto="3"><span>學術發表</span></button>
+                        <button class="tab-btn t5" data-goto="5"><span>榮譽特質</span></button>
+                    </nav>
+
+                    <article class="paper-card">
+                        <div class="binder-spine" aria-hidden="true">
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                        </div>
+
+                        <div class="paper-inner">
+                            <header class="running-top reveal d1">
+                                <span class="running-kicker"><span class="kicker-swatch sw-pink"></span>PROJECTS &amp;
+                                    PRACTICAL ENGINEERING EXPERIENCE</span>
+                                <span class="running-page">03 / 06</span>
+                            </header>
+
+                            <div class="page-title-row reveal d2">
+                                <div>
+                                    <p class="page-eyebrow">CHAPTER 02 — 從系統規劃到端對端交付</p>
+                                    <h2 class="page-headline">大學畢業專題與 5 項跨領域實作 <em>Projects</em></h2>
+                                </div>
+                            </div>
+
+                            <div class="s3-split">
+                                <!-- Left: Flagship Capstone Project -->
+                                <div class="flagship-panel reveal d3">
+                                    <div>
+                                        <span class="fs-pill" data-editable>第 29 屆大專資服競賽 ・ 中華電信 5G 創新應用大賽</span>
+                                        <h3 class="fs-title" data-editable>智慧紅綠燈動態控制系統</h3>
+                                        <p class="fs-role" data-editable>畢業專題組長｜主導系統架構規劃與全部核心程式撰寫</p>
+
+                                        <div class="fs-block">
+                                            <div class="fs-block-label">核心系統設計｜三大智慧號誌控制策略</div>
+                                            <p data-editable>
+                                                尖峰時段依即時車流密度動態延長綠燈、夜間離峰支線感應調度（<strong>30s／27s／3s
+                                                    週期優化</strong>），以及偵測緊急車輛時自動啟動全向紅燈優先通行與過渡恢復機制。
+                                            </p>
+                                        </div>
+
+                                        <div class="fs-block">
+                                            <div class="fs-block-label">個人技術貢獻｜資料集、偵測模型與分區演算法</div>
+                                            <p data-editable>
+                                                整合 <strong>COCO 2017 與自建 7 類車輛資料集</strong>（汽機車、公車、卡車、警車、救護車、消防車），以
+                                                Roboflow 進行標註與資料增強、訓練 <strong>YOLOv8</strong>，並透過 <strong>Shapely
+                                                    Polygon</strong> 實作無死角分區車流計算。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="fs-tags">
+                                        <span class="fs-tag">YOLOv8</span>
+                                        <span class="fs-tag">COCO 2017 + 7類自建</span>
+                                        <span class="fs-tag">Roboflow</span>
+                                        <span class="fs-tag">Shapely Polygon</span>
+                                        <span class="fs-tag">Python</span>
+                                    </div>
+                                </div>
+
+                                <!-- Right: 5 Representative Projects -->
+                                <div class="side-projects-col reveal d4">
+                                    <div class="col-label">
+                                        <span class="col-label-l"><span
+                                                class="col-badge sw-pink">05</span>其他代表性實作作品</span>
+                                        <span class="col-label-r">SELECTED WORKS</span>
+                                    </div>
+
+                                    <div class="side-projects-list">
+                                        <div class="proj-card">
+                                            <div class="proj-head">
+                                                <span class="proj-name" data-editable>影像判別水果與庫存系統</span>
+                                                <span class="proj-tech" data-editable>Python · TensorFlow · SQL</span>
+                                            </div>
+                                            <p class="proj-desc" data-editable>開發選單式影像辨識系統，達成 70%
+                                                以上影像判別準確率並即時寫入關聯式資料庫追蹤庫存。</p>
+                                        </div>
+
+                                        <div class="proj-card">
+                                            <div class="proj-head">
+                                                <span class="proj-name" data-editable>骨架偵測－開合跳計次系統</span>
+                                                <span class="proj-tech" data-editable>Python · Pose · SQL</span>
+                                            </div>
+                                            <p class="proj-desc" data-editable>以 Python 實作人體骨架偵測主程式並整合 SQL 資料庫，支援限時 30
+                                                秒自動計次與長期運動數據圖表匯出。</p>
+                                        </div>
+
+                                        <div class="proj-card">
+                                            <div class="proj-head">
+                                                <span class="proj-name" data-editable>智慧網頁點餐與社群網站維運</span>
+                                                <span class="proj-tech" data-editable>PHP · HTML/CSS · JS · SQL</span>
+                                            </div>
+                                            <p class="proj-desc" data-editable>建置點餐購物車、會員優惠、後台檔案管理與 Email
+                                                通知；另自主維運在地羽球社群網站。</p>
+                                        </div>
+
+                                        <div class="proj-card">
+                                            <div class="proj-head">
+                                                <span class="proj-name" data-editable>智慧跟車機器人與物聯網實作</span>
+                                                <span class="proj-tech" data-editable>C/C++ · Arduino · Wi-Fi /
+                                                    藍牙</span>
+                                            </div>
+                                            <p class="proj-desc" data-editable>以 C/C++ 搭配 Arduino、超音波模組、Wi-Fi／藍牙及 LCD
+                                                顯示器，實作自動跟車變道控制與互動微處理器裝置。</p>
+                                        </div>
+
+                                        <div class="proj-card">
+                                            <div class="proj-head">
+                                                <span class="proj-name" data-editable>互動多媒體、App 與生成式研究</span>
+                                                <span class="proj-tech" data-editable>MediaPipe · Java · FOMM</span>
+                                            </div>
+                                            <p class="proj-desc" data-editable>運用 MediaPipe 實作臉手多媒體互動、Java 開發健康生活
+                                                Android App，並自主實作 First Order Motion Model 影像驅動生成。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 4: 學術發表 I（論文 01–03：獲獎論文與邊緣視覺）
+                 =================================================== -->
+            <section class="slide" data-slide="3" aria-label="第 4 頁：學術發表（上）獲獎論文與邊緣電腦視覺">
+                <div class="folio-wrap">
+                    <nav class="tabs-rail" aria-label="章節快速導覽">
+                        <button class="tab-btn t1" data-goto="0"><span>個人簡介</span></button>
+                        <button class="tab-btn t2" data-goto="1"><span>學歷技術</span></button>
+                        <button class="tab-btn t3" data-goto="2"><span>專題實作</span></button>
+                        <button class="tab-btn t4 active-tab" data-goto="3"><span>學術發表</span></button>
+                        <button class="tab-btn t5" data-goto="5"><span>榮譽特質</span></button>
+                    </nav>
+
+                    <article class="paper-card">
+                        <div class="binder-spine" aria-hidden="true">
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                        </div>
+
+                        <div class="paper-inner">
+                            <header class="running-top reveal d1">
+                                <span class="running-kicker"><span class="kicker-swatch sw-sky"></span>PUBLICATIONS PART
+                                    I · AWARD PAPERS &amp; EDGE COMPUTER VISION</span>
+                                <span class="running-page">04 / 06</span>
+                            </header>
+
+                            <div class="page-title-row reveal d2">
+                                <div>
+                                    <p class="page-eyebrow">CHAPTER 03 — 學術發表與研究成果（共 7 篇｜本頁 01–03）</p>
+                                    <h2 class="page-headline">IEEE GCCE 雙獲獎與邊緣即時視覺 <em>Highlights</em></h2>
+                                </div>
+                                <div class="sub-switch">
+                                    <button class="sub-pill current" data-goto="3">01–03 獲獎與邊緣視覺</button>
+                                    <button class="sub-pill" data-goto="4">04–07 遙感、6G 與 IoT →</button>
+                                </div>
+                            </div>
+
+                            <div class="pubs-featured">
+                                <!-- Paper 01 -->
+                                <div class="pub-feature-card is-award reveal d3">
+                                    <div>
+                                        <div class="pf-meta">
+                                            <span class="pf-num">01</span>
+                                            <span class="pf-venue" data-editable>IEEE GCCE 2026（日本神戶）</span>
+                                            <span class="tag-pill award">獲獎論文</span>
+                                            <span class="tag-pill">第一作者 · Oral</span>
+                                            <span class="tag-pill date">2026/10</span>
+                                        </div>
+                                        <h3 class="pf-title" data-editable>Star Transformer Architecture for IoT CSI
+                                            Feedback in Smart Cities</h3>
+                                        <p class="pf-authors" data-editable><strong>Hong-Cheng Chen</strong>, Zih-Yan
+                                            Li, Hong-Yunn Chen</p>
+                                        <p class="pf-summary" data-editable>
+                                            以星型拓撲（衛星節點＋全域中繼節點）將標準 Transformer 二次方自注意力降至線性複雜度；於 COST 2100（CR=1/4）實測達成
+                                            <strong>1.85 ms 即時延遲</strong>（較標準 Transformer 8.65 ms 加速 4.6 倍）與
+                                            <strong>3.0×10⁻² 最佳 NMSE</strong>。
+                                        </p>
+                                    </div>
+                                    <div class="pf-metric-box">
+                                        <span class="pf-metric-kicker">SPEEDUP &amp; LATENCY</span>
+                                        <span class="pf-metric-val" data-editable>4.6×</span>
+                                        <span class="pf-metric-sub" data-editable>1.85 ms 即時延遲<br>3.0×10⁻² 最佳
+                                            NMSE</span>
+                                    </div>
+                                </div>
+
+                                <!-- Paper 02 -->
+                                <div class="pub-feature-card is-award reveal d4">
+                                    <div>
+                                        <div class="pf-meta">
+                                            <span class="pf-num">02</span>
+                                            <span class="pf-venue" data-editable>IEEE GCCE 2026（日本神戶）</span>
+                                            <span class="tag-pill award">獲獎論文</span>
+                                            <span class="tag-pill">共同作者 · Oral</span>
+                                            <span class="tag-pill date">2026/10</span>
+                                        </div>
+                                        <h3 class="pf-title" data-editable>GC-CET Transformer-Based Channel Estimation
+                                            for IRS-Assisted 6G MIMO Systems in Smart Cities</h3>
+                                        <p class="pf-authors" data-editable>Zih-Yan Li, <strong>Hong-Cheng
+                                                Chen</strong>, Hong-Yunn Chen</p>
+                                        <p class="pf-summary" data-editable>
+                                            結合 LS 初始通道估測、多尺度 Transformer 與 [CLS] 全域精煉模組（GC-CET），採 Smooth L1 Loss
+                                            端對端訓練，有效捕捉 IRS 輔助 6G MIMO 高維空間相依性，於<strong>各訊噪比條件下皆優於 LXMERT 基準模型</strong>。
+                                        </p>
+                                    </div>
+                                    <div class="pf-metric-box">
+                                        <span class="pf-metric-kicker">6G IRS-MIMO</span>
+                                        <span class="pf-metric-val" data-editable>GC-CET</span>
+                                        <span class="pf-metric-sub" data-editable>端對端多尺度估測<br>全 SNR 優於 LXMERT</span>
+                                    </div>
+                                </div>
+
+                                <!-- Paper 03 -->
+                                <div class="pub-feature-card reveal d5">
+                                    <div>
+                                        <div class="pf-meta">
+                                            <span class="pf-num">03</span>
+                                            <span class="pf-venue" data-editable>CVGIP 2026
+                                                第三十九屆電腦視覺、圖學暨影像處理研討會（臺南）</span>
+                                            <span class="tag-pill">第一作者 · Poster · 特別議程 SS10</span>
+                                            <span class="tag-pill date">2026/08</span>
+                                        </div>
+                                        <h3 class="pf-title" data-editable>NMS-Free YOLO-OBB: A Hybrid Architecture for
+                                            Dense Outdoor Parking Lot Vehicle Detection</h3>
+                                        <p class="pf-authors" data-editable><strong>Hong-Cheng Chen</strong>, Hong-Yunn
+                                            Chen</p>
+                                        <p class="pf-summary" data-editable>
+                                            保留高效 YOLO 卷積骨幹並結合 RT-DETR 式 Transformer 解碼器與角度預測分支，透過二分匹配實現無 NMS
+                                            旋轉框偵測，顯著改善密集停車遮擋誤刪，於 <strong>NVIDIA Jetson 邊緣裝置維持 &gt;30 FPS 即時推論</strong>。
+                                        </p>
+                                    </div>
+                                    <div class="pf-metric-box">
+                                        <span class="pf-metric-kicker">EDGE DEPLOYMENT</span>
+                                        <span class="pf-metric-val" data-editable>&gt;30</span>
+                                        <span class="pf-metric-sub" data-editable>FPS 即時推論效能<br>NVIDIA Jetson 實測</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 5: 學術發表 II（論文 04–07：2×2 寬敞網格）
+                 =================================================== -->
+            <section class="slide" data-slide="4" aria-label="第 5 頁：學術發表（下）遙感、智慧交通、6G 與農業物聯網">
+                <div class="folio-wrap">
+                    <nav class="tabs-rail" aria-label="章節快速導覽">
+                        <button class="tab-btn t1" data-goto="0"><span>個人簡介</span></button>
+                        <button class="tab-btn t2" data-goto="1"><span>學歷技術</span></button>
+                        <button class="tab-btn t3" data-goto="2"><span>專題實作</span></button>
+                        <button class="tab-btn t4 active-tab" data-goto="4"><span>學術發表</span></button>
+                        <button class="tab-btn t5" data-goto="5"><span>榮譽特質</span></button>
+                    </nav>
+
+                    <article class="paper-card">
+                        <div class="binder-spine" aria-hidden="true">
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                        </div>
+
+                        <div class="paper-inner">
+                            <header class="running-top reveal d1">
+                                <span class="running-kicker"><span class="kicker-swatch sw-sky"></span>PUBLICATIONS PART
+                                    II · REMOTE SENSING, SMART TRAFFIC, 6G &amp; AGRI-IOT</span>
+                                <span class="running-page">05 / 06</span>
+                            </header>
+
+                            <div class="page-title-row reveal d2">
+                                <div>
+                                    <p class="page-eyebrow">CHAPTER 04 — 學術發表與研究成果（共 7 篇｜本頁 04–07）</p>
+                                    <h2 class="page-headline">跨場域智慧城市、6G 通訊與農業 IoT <em>Research</em></h2>
+                                </div>
+                                <div class="sub-switch">
+                                    <button class="sub-pill" data-goto="3">← 01–03 獲獎與邊緣視覺</button>
+                                    <button class="sub-pill current" data-goto="4">04–07 遙感、6G 與 IoT</button>
+                                </div>
+                            </div>
+
+                            <div class="pubs-quad">
+                                <!-- Paper 04 -->
+                                <div class="pub-quad-card reveal d3">
+                                    <div>
+                                        <div class="pq-top">
+                                            <span class="pq-venue" data-editable><span class="pf-num">04</span> ICCAI
+                                                2026（日本沖繩）</span>
+                                            <span style="display:flex; gap:6px;"><span class="tag-pill">第一作者 ·
+                                                    Presentation</span><span class="tag-pill date">2026/04</span></span>
+                                        </div>
+                                        <h3 class="pq-title" data-editable>High-Resolution Remote Sensing Object
+                                            Detection via Swin Transformer in Smart Cities</h3>
+                                        <p class="pq-authors" data-editable><strong>Hong-Cheng Chen</strong>, Yi-Hsien
+                                            Chung, Hong-Yunn Chen</p>
+                                        <p class="pq-summary" data-editable>
+                                            採用 4×4 Patch Partitioning、階層式 Patch Merging 與 Shifted Window Attention 結合
+                                            FPN 與旋轉邊界框，於 <strong>DOTA／DIOR 高解析度遙感資料集</strong>以線性複雜度突破極端尺度變化與密集小目標偵測瓶頸。
+                                        </p>
+                                    </div>
+                                    <div class="pq-tags">
+                                        <span class="kw-tag">Swin Transformer</span>
+                                        <span class="kw-tag">DOTA / DIOR</span>
+                                        <span class="kw-tag">旋轉邊界框 FPN</span>
+                                    </div>
+                                </div>
+
+                                <!-- Paper 05 -->
+                                <div class="pub-quad-card reveal d3">
+                                    <div>
+                                        <div class="pq-top">
+                                            <span class="pq-venue" data-editable><span class="pf-num">05</span> IEEE
+                                                ICCT-Pacific 2026（日本山口）</span>
+                                            <span style="display:flex; gap:6px;"><span class="tag-pill">第一作者 ·
+                                                    國科會補助</span><span class="tag-pill date">2026/03</span></span>
+                                        </div>
+                                        <h3 class="pq-title" data-editable>Deep Learning Frameworks Solve Traffic Signal
+                                            Congestion In Smart Cities</h3>
+                                        <p class="pq-authors" data-editable><strong>Hong-Cheng Chen</strong>, Yi-Hsien
+                                            Chung, Hong-Yunn Chen</p>
+                                        <p class="pq-summary" data-editable>
+                                            於 YOLO 偵測導入離散小波轉換（DWT）強化邊緣紋理並結合輕量 Transformer 提升雨天、低光源與遮擋辨識率，搭配
+                                            <strong>Arduino UNO 實作自適應動態號誌原型</strong>，有效降低尖峰平均停等時間與車隊長度。
+                                        </p>
+                                    </div>
+                                    <div class="pq-tags">
+                                        <span class="kw-tag">DWT 小波特徵</span>
+                                        <span class="kw-tag">輕量 Transformer</span>
+                                        <span class="kw-tag">Arduino UNO 原型</span>
+                                    </div>
+                                </div>
+
+                                <!-- Paper 06 -->
+                                <div class="pub-quad-card reveal d4">
+                                    <div>
+                                        <div class="pq-top">
+                                            <span class="pq-venue" data-editable><span class="pf-num">06</span> IEEE
+                                                ICCT-Pacific 2026（日本山口）</span>
+                                            <span style="display:flex; gap:6px;"><span class="tag-pill">共同作者</span><span
+                                                    class="tag-pill date">2026/03</span></span>
+                                        </div>
+                                        <h3 class="pq-title" data-editable>Channel Estimation for IRS-Assisted 6G
+                                            MIMO-OFDM in Smart Cities</h3>
+                                        <p class="pq-authors" data-editable>Yi-Hsien Chung, <strong>Hong-Cheng
+                                                Chen</strong>, Hong-Yunn Chen</p>
+                                        <p class="pq-summary" data-editable>
+                                            針對太赫茲混合近遠場 IRS-MIMO-OFDM 通道估測挑戰，結合 <strong>GRU 與 Transformer</strong>
+                                            建立時頻混合估測架構，模擬驗證其 NMSE 與殘差收斂表現優於 LSTM-Transformer 基準。
+                                        </p>
+                                    </div>
+                                    <div class="pq-tags">
+                                        <span class="kw-tag">太赫茲混合近遠場</span>
+                                        <span class="kw-tag">GRU + Transformer</span>
+                                        <span class="kw-tag">6G MIMO-OFDM</span>
+                                    </div>
+                                </div>
+
+                                <!-- Paper 07 -->
+                                <div class="pub-quad-card reveal d4">
+                                    <div>
+                                        <div class="pq-top">
+                                            <span class="pq-venue" data-editable><span class="pf-num">07</span> ICCAI
+                                                2027（2026/11 投稿）</span>
+                                            <span style="display:flex; gap:6px;"><span class="tag-pill">第一作者 ·
+                                                    通過初審</span><span class="tag-pill date">2026/11</span></span>
+                                        </div>
+                                        <h3 class="pq-title" data-editable>Wavelet-Attention YOLO and Multidimensional
+                                            Feature Compensation ResNet for Fine-Grained Pineapple Disease IoT
+                                            Monitoring in Taiwan</h3>
+                                        <p class="pq-authors" data-editable><strong>Hong-Cheng Chen</strong>, Tsung-Han
+                                            Hsiao, Hong-Yunn Chen</p>
+                                        <p class="pq-summary" data-editable>
+                                            結合小波注意力機制 YOLO 與多維特徵補償 ResNet（MDFC-ResNet），建立應用於<strong>台灣屏東鳳梨田區 ROI
+                                                細粒度病害診斷</strong>之端對端農業物聯網影像監測管線。
+                                        </p>
+                                    </div>
+                                    <div class="pq-tags">
+                                        <span class="kw-tag">Wavelet-Attention YOLO</span>
+                                        <span class="kw-tag">MDFC-ResNet</span>
+                                        <span class="kw-tag">智慧農業 IoT</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 6: 獎項補助、證照、個人特質與聯絡名片
+                 =================================================== -->
+            <section class="slide" data-slide="5" aria-label="第 6 頁：獎項補助、個人特質與聯絡方式">
+                <div class="folio-wrap">
+                    <nav class="tabs-rail" aria-label="章節快速導覽">
+                        <button class="tab-btn t1" data-goto="0"><span>個人簡介</span></button>
+                        <button class="tab-btn t2" data-goto="1"><span>學歷技術</span></button>
+                        <button class="tab-btn t3" data-goto="2"><span>專題實作</span></button>
+                        <button class="tab-btn t4" data-goto="3"><span>學術發表</span></button>
+                        <button class="tab-btn t5 active-tab" data-goto="5"><span>榮譽特質</span></button>
+                    </nav>
+
+                    <article class="paper-card">
+                        <div class="binder-spine" aria-hidden="true">
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                            <div class="binder-hole"></div>
+                        </div>
+
+                        <div class="paper-inner">
+                            <header class="running-top reveal d1">
+                                <span class="running-kicker"><span class="kicker-swatch sw-cream"></span>HONORS,
+                                    CREDENTIALS, PERSONAL STRENGTHS &amp; CONTACT</span>
+                                <span class="running-page">06 / 06</span>
+                            </header>
+
+                            <div class="page-title-row reveal d2">
+                                <div>
+                                    <p class="page-eyebrow">CHAPTER 05 — 榮譽實績、工作紀律與合作聯繫</p>
+                                    <h2 class="page-headline">獎項補助、證照與個人特質 <em>Strengths</em></h2>
+                                </div>
+                            </div>
+
+                            <div class="s6-split">
+                                <!-- Left: Honors, Grants & Credentials -->
+                                <div class="s6-col reveal d3">
+                                    <div class="col-label">
+                                        <span class="col-label-l"><span
+                                                class="col-badge sw-cream">06</span>獎項補助、國際發表與證照</span>
+                                        <span class="col-label-r">HONORS &amp; GRANTS</span>
+                                    </div>
+                                    <div class="honors-grid">
+                                        <div class="honor-card">
+                                            <span class="honor-cat">國際會議獲獎</span>
+                                            <span class="honor-text" data-editable><strong>2026 IEEE GCCE
+                                                    兩篇發表論文同時獲獎</strong>（2026/10，日本神戶）</span>
+                                        </div>
+                                        <div class="honor-card">
+                                            <span class="honor-cat">國科會補助</span>
+                                            <span class="honor-text" data-editable>獲<strong>國家科學及技術委員會 115
+                                                    年度「補助國內研究生出席國際學術會議」</strong>核定補助（日本山口 IEEE ICCT-Pacific 2026）</span>
+                                        </div>
+                                        <div class="honor-card">
+                                            <span class="honor-cat">國際發表實績</span>
+                                            <span class="honor-text" data-editable>2026
+                                                年赴日本<strong>山口、沖繩、神戶</strong>完成多場全英文口頭簡報與國際學術交流</span>
+                                        </div>
+                                        <div class="honor-card">
+                                            <span class="honor-cat">校內外獎補助</span>
+                                            <span class="honor-text" data-editable>國立屏東大學資訊學院 115 年度高教深耕計畫國內研討會補助（CVGIP
+                                                2026）；110–113 學年度農漁民子女就學金</span>
+                                        </div>
+                                        <div class="honor-card">
+                                            <span class="honor-cat">專業證照研習</span>
+                                            <span class="honor-text" data-editable><strong>TQC+ 程式語言 Python
+                                                    3（2022/01）、Java 17</strong>；「AI 創新與永續性」、「研究倫理審查」研習證明</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right: Personal Strengths -->
+                                <div class="s6-col reveal d4">
+                                    <div class="col-label">
+                                        <span class="col-label-l"><span
+                                                class="col-badge sw-cream">07</span>個人特質與工作紀律</span>
+                                        <span class="col-label-r">PERSONAL STRENGTHS</span>
+                                    </div>
+                                    <div class="traits-grid">
+                                        <div class="trait-card tr1">
+                                            <div class="trait-head">
+                                                <span class="trait-title" data-editable>高抗壓與強韌執行力</span>
+                                                <span class="trait-en">RESILIENCE</span>
+                                            </div>
+                                            <p class="trait-desc" data-editable>高度適應高強度、快節奏且多工並行的環境。碩士班一年內即在高密度課業下同步完成 7
+                                                篇國內外論文並赴日多場全英文口頭發表，面對緊湊期限或突發急件仍能沉著應對並穩定產出。</p>
+                                        </div>
+
+                                        <div class="trait-card tr2">
+                                            <div class="trait-head">
+                                                <span class="trait-title" data-editable>嚴謹 SOP 與問題徹底收斂</span>
+                                                <span class="trait-en">SOP &amp; ROOT-CAUSE</span>
+                                            </div>
+                                            <p class="trait-desc" data-editable>
+                                                高度認同標準化流程對品質與良率的價值，按部就班逐項確認、落實防呆檢核與完整異常紀錄、堅守零失誤；面對系統異常以數據邏輯追查根因直至徹底收斂，並以工程思維精進流程自動化。
+                                            </p>
+                                        </div>
+
+                                        <div class="trait-card tr3">
+                                            <div class="trait-head">
+                                                <span class="trait-title" data-editable>團隊配合與當責即戰力</span>
+                                                <span class="trait-en">TEAMWORK</span>
+                                            </div>
+                                            <p class="trait-desc" data-editable>
+                                                重視團隊整體目標與組織紀律，過去擔任畢業專題組長與實驗室成員均以高配合度穩定交付專案，面對瓶頸絕不推託，樂於配合跨單位支援、部門調度與彈性節奏，致力成為團隊最可靠的即戰力。
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Calling-Card Contact Closer -->
+                            <footer class="connect-banner reveal d5">
+                                <div class="connect-left">
+                                    <h3 data-editable>Let’s Connect.</h3>
+                                    <p data-editable>陳宏丞 Hong-Cheng Chen ｜ 高雄市大樹區 </p>
+                                </div>
+                                <div class="connect-actions">
+                                    <a class="cta-primary" href="mailto:abb456456@gmail.com" data-editable>✉
+                                        abb456456@gmail.com</a>
+                                    <a class="cta-secondary" href="tel:0979003593" data-editable>☎ 0979-003-593</a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- External Navigation Chrome (outside fixed 16:9 stage) -->
+    <nav class="deck-controls" aria-label="頁面切換控制">
+        <button class="nav-btn" id="prevBtn" aria-label="上一頁" title="上一頁 (←)">‹</button>
+        <div class="nav-dots" id="navDots">
+            <button class="nav-dot active" data-index="0" aria-label="第 1 頁：個人簡介"></button>
+            <button class="nav-dot" data-index="1" aria-label="第 2 頁：學歷與技術"></button>
+            <button class="nav-dot" data-index="2" aria-label="第 3 頁：專題與實作"></button>
+            <button class="nav-dot" data-index="3" aria-label="第 4 頁：學術發表（上）"></button>
+            <button class="nav-dot" data-index="4" aria-label="第 5 頁：學術發表（下）"></button>
+            <button class="nav-dot" data-index="5" aria-label="第 6 頁：榮譽與特質"></button>
+        </div>
+        <span class="nav-counter" id="navCounter">01 / 06</span>
+        <button class="nav-btn" id="nextBtn" aria-label="下一頁" title="下一頁 (→)">›</button>
+    </nav>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           固定 16:9 等比縮放 + 鍵盤／滑鼠滾輪／觸控／右側粉彩分頁標籤切換
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.stage = document.getElementById('deckStage');
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.counter = document.getElementById('navCounter');
+                this.dots = Array.from(document.querySelectorAll('.nav-dot'));
+                this.currentSlide = 0;
+                this.wheelLock = false;
+
+                this.setupStageScale();
+                this.setupControls();
+                this.setupDirectNav();
+                this.setupKeyboardNav();
+                this.setupWheelNav();
+                this.setupTouchNav();
+
+                this.showSlide(0, true);
+            }
+
+            setupStageScale() {
+                const scale = () => {
+                    const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                    const x = (window.innerWidth - 1920 * factor) / 2;
+                    const y = (window.innerHeight - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                };
+                scale();
+                window.addEventListener('resize', scale);
+            }
+
+            setupControls() {
+                this.prevBtn.addEventListener('click', () => this.showSlide(this.currentSlide - 1));
+                this.nextBtn.addEventListener('click', () => this.showSlide(this.currentSlide + 1));
+                this.dots.forEach((dot) => {
+                    dot.addEventListener('click', () => this.showSlide(Number(dot.dataset.index)));
+                });
+            }
+
+            setupDirectNav() {
+                document.querySelectorAll('[data-goto]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const target = Number(btn.dataset.goto);
+                        // Clicking the Publications tab while already on Slide 4 flips cleanly to Slide 5
+                        if (btn.classList.contains('t4') && this.currentSlide === 3 && target === 3) {
+                            this.showSlide(4);
+                        } else if (btn.classList.contains('t4') && this.currentSlide === 4 && target === 4) {
+                            this.showSlide(3);
+                        } else {
+                            this.showSlide(target);
+                        }
+                    });
+                });
+            }
+
+            isEditingField(target) {
+                return Boolean(target && (target.isContentEditable || target.getAttribute?.('contenteditable') === 'true'));
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (this.isEditingField(e.target)) return;
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                        e.preventDefault();
+                        this.showSlide(this.currentSlide + 1);
+                    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                        e.preventDefault();
+                        this.showSlide(this.currentSlide - 1);
+                    } else if (e.key === 'Home') {
+                        this.showSlide(0);
+                    } else if (e.key === 'End') {
+                        this.showSlide(this.slides.length - 1);
+                    } else if (/^[1-6]$/.test(e.key)) {
+                        this.showSlide(Number(e.key) - 1);
+                    }
+                });
+            }
+
+            setupWheelNav() {
+                window.addEventListener('wheel', (e) => {
+                    if (this.wheelLock || Math.abs(e.deltaY) < 28) return;
+                    this.wheelLock = true;
+                    if (e.deltaY > 0) this.showSlide(this.currentSlide + 1);
+                    else this.showSlide(this.currentSlide - 1);
+                    setTimeout(() => { this.wheelLock = false; }, 520);
+                }, { passive: true });
+            }
+
+            setupTouchNav() {
+                let startX = 0;
+                let startY = 0;
+                window.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                }, { passive: true });
+
+                window.addEventListener('touchend', (e) => {
+                    const dx = e.changedTouches[0].clientX - startX;
+                    const dy = e.changedTouches[0].clientY - startY;
+                    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+                        if (dx < 0) this.showSlide(this.currentSlide + 1);
+                        else this.showSlide(this.currentSlide - 1);
+                    }
+                }, { passive: true });
+            }
+
+            showSlide(index, isInitial = false) {
+                const clamped = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.currentSlide = clamped;
+
+                this.slides.forEach((slide, i) => {
+                    const active = i === this.currentSlide;
+                    slide.classList.toggle('active', active);
+                    if (!active) {
+                        slide.classList.remove('visible');
+                    } else if (isInitial) {
+                        requestAnimationFrame(() => {
+                            requestAnimationFrame(() => slide.classList.add('visible'));
+                        });
+                    } else {
+                        requestAnimationFrame(() => slide.classList.add('visible'));
+                    }
+                });
+
+                this.prevBtn.disabled = this.currentSlide === 0;
+                this.nextBtn.disabled = this.currentSlide === this.slides.length - 1;
+                this.counter.textContent = `0${this.currentSlide + 1} / 0${this.slides.length}`;
+                this.dots.forEach((dot, i) => dot.classList.toggle('active', i === this.currentSlide));
+            }
+        }
+
+        /* ===========================================
+           INLINE EDITOR (HOVER HOTZONE + E KEY + LOCALSTORAGE + HTML EXPORT)
+           滑鼠移至左上角或按 E 進入即時編輯，支援 Ctrl+S 匯出更新後 HTML
+           =========================================== */
+        class InlineEditor {
+            constructor() {
+                this.storageKey = 'hcc_showcase6_edits_v1';
+                this.isActive = false;
+                this.editables = Array.from(document.querySelectorAll('[data-editable]'));
+                this.originals = this.editables.map((el) => el.innerHTML);
+
+                this.hotzone = document.querySelector('.edit-hotzone');
+                this.editBar = document.getElementById('editBar');
+                this.editToggle = document.getElementById('editToggle');
+                this.saveBtn = document.getElementById('saveHtmlBtn');
+                this.resetBtn = document.getElementById('resetEditBtn');
+                this.toast = document.getElementById('editToast');
+                this.hideTimeout = null;
+                this.toastTimeout = null;
+
+                this.restoreFromStorage();
+                this.bindEvents();
+            }
+
+            showToast(message) {
+                this.toast.textContent = message;
+                this.toast.classList.add('visible');
+                clearTimeout(this.toastTimeout);
+                this.toastTimeout = setTimeout(() => {
+                    this.toast.classList.remove('visible');
+                }, 2200);
+            }
+
+            bindEvents() {
+                this.editToggle.addEventListener('click', () => this.toggleEditMode());
+
+                // JS-controlled hover with 400ms grace period (no CSS ~ sibling selector)
+                this.hotzone.addEventListener('mouseenter', () => {
+                    clearTimeout(this.hideTimeout);
+                    this.editBar.classList.add('show');
+                });
+                this.hotzone.addEventListener('mouseleave', () => {
+                    this.hideTimeout = setTimeout(() => {
+                        if (!this.isActive) this.editBar.classList.remove('show');
+                    }, 400);
+                });
+                this.editBar.addEventListener('mouseenter', () => {
+                    clearTimeout(this.hideTimeout);
+                });
+                this.editBar.addEventListener('mouseleave', () => {
+                    this.hideTimeout = setTimeout(() => {
+                        if (!this.isActive) this.editBar.classList.remove('show');
+                    }, 400);
+                });
+
+                this.hotzone.addEventListener('click', () => this.toggleEditMode());
+
+                document.addEventListener('keydown', (e) => {
+                    const editing = e.target && e.target.getAttribute?.('contenteditable') === 'true';
+                    if ((e.key === 'e' || e.key === 'E') && !editing && !e.ctrlKey && !e.metaKey) {
+                        e.preventDefault();
+                        this.toggleEditMode();
+                    }
+                    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S') && this.isActive) {
+                        e.preventDefault();
+                        this.exportCleanHtml();
+                    }
+                });
+
+                this.editables.forEach((el) => {
+                    el.addEventListener('input', () => this.saveToStorage());
+                    if (el.tagName === 'A') {
+                        el.addEventListener('click', (e) => {
+                            if (this.isActive) e.preventDefault();
+                        });
+                    }
+                });
+
+                this.saveBtn.addEventListener('click', () => this.exportCleanHtml());
+                this.resetBtn.addEventListener('click', () => this.resetEdits());
+            }
+
+            toggleEditMode() {
+                this.isActive = !this.isActive;
+                document.body.classList.toggle('is-editing', this.isActive);
+                this.editBar.classList.toggle('active', this.isActive);
+                this.editBar.classList.toggle('show', this.isActive);
+                this.editToggle.classList.toggle('active', this.isActive);
+                this.editToggle.textContent = this.isActive ? '✓ 完成編輯 (E)' : '✏️ 編輯文字 (E)';
+
+                this.editables.forEach((el) => {
+                    el.setAttribute('contenteditable', this.isActive ? 'true' : 'false');
+                });
+
+                this.showToast(this.isActive ? '已進入文字編輯模式（自動暫存，按 Ctrl+S 可匯出檔案）' : '已返回簡報瀏覽模式');
+            }
+
+            saveToStorage() {
+                try {
+                    const payload = this.editables.map((el) => el.innerHTML);
+                    localStorage.setItem(this.storageKey, JSON.stringify(payload));
+                } catch (_) { /* ignore storage quota errors */ }
+            }
+
+            restoreFromStorage() {
+                try {
+                    const saved = localStorage.getItem(this.storageKey);
+                    if (!saved) return;
+                    const payload = JSON.parse(saved);
+                    if (Array.isArray(payload) && payload.length === this.editables.length) {
+                        this.editables.forEach((el, i) => {
+                            el.innerHTML = payload[i];
+                        });
+                    }
+                } catch (_) { /* ignore invalid JSON */ }
+            }
+
+            resetEdits() {
+                localStorage.removeItem(this.storageKey);
+                this.editables.forEach((el, i) => {
+                    el.innerHTML = this.originals[i];
+                });
+                this.showToast('已還原為初始履歷內容');
+            }
+
+            exportCleanHtml() {
+                const clone = document.documentElement.cloneNode(true);
+                clone.querySelector('body')?.classList.remove('is-editing');
+                clone.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+                const bar = clone.querySelector('#editBar');
+                if (bar) bar.classList.remove('show', 'active');
+                const toggle = clone.querySelector('#editToggle');
+                if (toggle) {
+                    toggle.classList.remove('active');
+                    toggle.textContent = '✏️ 編輯文字 (E)';
+                }
+                const toast = clone.querySelector('#editToast');
+                if (toast) toast.classList.remove('visible');
+
+                const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'profile-showcase.html';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                this.showToast('已匯出更新後的 profile-showcase.html');
+            }
+        }
+
+        new SlidePresentation();
+        new InlineEditor();
+    </script>
+</body>
+
+</html>
